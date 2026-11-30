@@ -1122,7 +1122,7 @@ export function NewsManagementClient({
               </button>
             </div>
 
-            <form onSubmit={handleSubmitForm} className="flex-1 overflow-y-auto p-6 space-y-5">
+            <form onSubmit={handleSubmitForm} autoComplete="off" className="flex-1 overflow-y-auto p-6 space-y-5">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <label htmlFor="news-title" className="text-xs font-semibold text-slate-200">

@@ -1,16 +1,19 @@
 import Image from "@tiptap/extension-image";
+import { ReactNodeViewRenderer } from "@tiptap/react";
 import type { DOMOutputSpec } from "@tiptap/pm/model";
+import { ArticleImageNodeView } from "./editor/ArticleImageNodeView";
 
-export type ArticleImageSize = "50" | "75" | "100";
+export type ArticleImageSize = "25" | "50" | "75" | "100";
 export type ArticleImageAlign = "left" | "center" | "right";
 
-function readSize(className: string): ArticleImageSize {
+export function readArticleImageSize(className: string): ArticleImageSize {
+  if (/\bw-1\/4\b/.test(className)) return "25";
   if (/\bw-1\/2\b/.test(className)) return "50";
   if (/\bw-3\/4\b/.test(className)) return "75";
   return "100";
 }
 
-function readAlign(className: string): ArticleImageAlign {
+export function readArticleImageAlign(className: string): ArticleImageAlign {
   if (/\bml-auto\b/.test(className)) return "right";
   if (/\bmx-auto\b/.test(className)) return "center";
   return "left";
@@ -43,18 +46,38 @@ export const ArticleImage = Image.extend({
             alt: img.getAttribute("alt") ?? "",
             title: img.getAttribute("title"),
             caption: figcaption?.textContent?.trim() ?? "",
-            size: readSize(className),
-            align: readAlign(className),
+            size: readArticleImageSize(className),
+            align: readArticleImageAlign(className),
           };
         },
       },
-      ...(this.parent?.() ?? []),
+      {
+        tag: "img[src]",
+        getAttrs: (element) => {
+          const img = element as HTMLElement;
+          const className = img.getAttribute("class") ?? "";
+          return {
+            src: img.getAttribute("src"),
+            alt: img.getAttribute("alt") ?? "",
+            title: img.getAttribute("title"),
+            caption: "",
+            size: readArticleImageSize(className),
+            align: readArticleImageAlign(className),
+          };
+        },
+      },
     ];
   },
 
   renderHTML({ node }): DOMOutputSpec {
     const sizeClass =
-      node.attrs.size === "50" ? "w-1/2" : node.attrs.size === "75" ? "w-3/4" : "w-full";
+      node.attrs.size === "25"
+        ? "w-1/4"
+        : node.attrs.size === "50"
+        ? "w-1/2"
+        : node.attrs.size === "75"
+        ? "w-3/4"
+        : "w-full";
     const alignClass =
       node.attrs.align === "right" ? "ml-auto" : node.attrs.align === "center" ? "mx-auto" : "";
     const imgClass = `block rounded-lg ${sizeClass}${alignClass ? ` ${alignClass}` : ""}`;
@@ -78,5 +101,9 @@ export const ArticleImage = Image.extend({
     }
 
     return ["figure", { class: "my-6" }, ...children];
+  },
+
+  addNodeView() {
+    return ReactNodeViewRenderer(ArticleImageNodeView);
   },
 });
