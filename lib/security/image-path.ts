@@ -69,6 +69,48 @@ export function isValidHeroImagePath(
   return false;
 }
 
+export function isValidMemberPhotoUrl(src: string | null | undefined): boolean {
+  if (src === null || src === undefined) {
+    return true;
+  }
+  if (typeof src !== "string") return false;
+  const trimmed = src.trim();
+  if (trimmed === "") {
+    return true;
+  }
+  if (!trimmed.startsWith("/")) return false;
+  if (hasDangerousCharacters(trimmed)) return false;
+  return /^\/(?:uploads|images)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)$/i.test(
+    trimmed
+  );
+}
+
+export function getSafeMemberPhotoUrl(src: unknown): string | null {
+  if (typeof src !== "string") return null;
+  const trimmed = src.trim();
+  if (!trimmed || !isValidMemberPhotoUrl(trimmed)) return null;
+  return trimmed;
+}
+
+export function findInvalidOrganizationMemberPhotoError(
+  parsedCustomData: Record<string, unknown>
+): string | null {
+  const members = parsedCustomData.members;
+  if (!Array.isArray(members)) return null;
+  for (let i = 0; i < members.length; i += 1) {
+    const item = members[i];
+    if (!item || typeof item !== "object") continue;
+    const photoUrl = (item as { readonly photoUrl?: unknown }).photoUrl;
+    if (photoUrl !== undefined && photoUrl !== null && typeof photoUrl !== "string") {
+      return `URL foto pengurus #${i + 1} tidak valid.`;
+    }
+    if (!isValidMemberPhotoUrl(photoUrl)) {
+      return `URL foto pengurus #${i + 1} tidak valid. Gunakan path internal /uploads/... atau /images/... berformat .jpg, .jpeg, .png, atau .webp (atau kosongkan).`;
+    }
+  }
+  return null;
+}
+
 export function isValidPartnerLogoPath(
   src: string | null | undefined,
   options?: { readonly optional?: boolean }
