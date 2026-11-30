@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ChevronRight, ArrowLeft } from "lucide-react";
 import { getSiteSettings } from "@/lib/public/settings";
+import { getPublicNavigation } from "@/lib/public/navigation";
 
 interface BreadcrumbItem {
   label: string;
@@ -24,11 +25,14 @@ export default async function PlaceholderLayout({
   description = "Konten akan segera tersedia.",
   children,
 }: PlaceholderLayoutProps) {
-  const settings = await getSiteSettings();
+  const [settings, navItems] = await Promise.all([
+    getSiteSettings(),
+    getPublicNavigation(),
+  ]);
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      <Header settings={settings} />
+      <Header settings={settings} navItems={navItems} />
       <main className="flex-grow">
         {/* Compact internal page header / section divider */}
         <section className="bg-[#0F172A] text-white py-6 sm:py-8 border-b border-slate-800">

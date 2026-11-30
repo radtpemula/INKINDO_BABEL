@@ -6,6 +6,7 @@ import MemberWorkArchiveClient from "@/components/MemberWorkArchiveClient";
 import { ChevronRight } from "lucide-react";
 import { getPublicMemberWorksArchive } from "@/lib/public/member-work";
 import { getSiteSettings } from "@/lib/public/settings";
+import { getPublicNavigation } from "@/lib/public/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -16,14 +17,15 @@ export const metadata: Metadata = {
 };
 
 export default async function KaryaAnggotaPage() {
-  const [archiveData, siteSettings] = await Promise.all([
+  const [archiveData, siteSettings, navItems] = await Promise.all([
     getPublicMemberWorksArchive({ limit: 50 }),
     getSiteSettings(),
+    getPublicNavigation(),
   ]);
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC]">
-      <Header settings={siteSettings} />
+      <Header settings={siteSettings} navItems={navItems} />
       <main className="flex-grow">
         <section className="bg-[#0F172A] text-white py-6 sm:py-8 border-b border-slate-800">
           <div className="max-w-[1280px] 2xl:max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">

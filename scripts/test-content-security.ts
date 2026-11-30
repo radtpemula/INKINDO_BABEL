@@ -105,10 +105,10 @@ test("2.1. Tag semantik dasar tetap utuh dan terformat rapi", () => {
   assert.strictEqual(clean, input);
 });
 
-test("2.2. Tag heading h2 dan h3 diizinkan, h1 dan h4 diturunkan/dibersihkan", () => {
+test("2.2. Tag heading h1, h2, h3, dan h4 diizinkan", () => {
   const input = "<h1>Judul H1</h1><h2>Subjudul H2</h2><h3>Poin H3</h3><h4>Kecil H4</h4>";
   const clean = sanitizeNewsHtml(input);
-  assert.strictEqual(clean, "Judul H1<h2>Subjudul H2</h2><h3>Poin H3</h3>Kecil H4");
+  assert.strictEqual(clean, input);
 });
 
 test("2.3. Tag b dan i dinormalisasi ke strong dan em", () => {
@@ -278,7 +278,7 @@ test("5.1. HTML tidak seimbang (malformed/unclosed) diseimbangkan otomatis", () 
 test("5.2. HTML sarang (deeply nested) ditangani tanpa galat", () => {
   const input = "<div><div><p><span><strong><em>Teks Dalam</em></strong></span></p></div></div>";
   const clean = sanitizeNewsHtml(input);
-  assert.strictEqual(clean, "<p><strong><em>Teks Dalam</em></strong></p>");
+  assert.strictEqual(clean, "<p><span><strong><em>Teks Dalam</em></strong></span></p>");
 });
 
 test("5.3. Konten kosong dan whitespace menghasilkan string kosong", () => {

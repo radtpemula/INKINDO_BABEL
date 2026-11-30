@@ -113,11 +113,13 @@ export const defaultAdminNavSections: AdminNavSection[] = [
         id: "pages",
         label: "Halaman Website",
         iconName: "FileText",
+        href: "/babel-and-adt/pages",
       },
       {
         id: "navigation",
         label: "Menu & Submenu",
         iconName: "Menu",
+        href: "/babel-and-adt/navigation",
       },
       {
         id: "news",

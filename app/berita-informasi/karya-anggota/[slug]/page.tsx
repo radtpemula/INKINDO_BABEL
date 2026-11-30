@@ -21,6 +21,7 @@ import {
   getRelatedMemberWorks,
 } from "@/lib/public/member-work";
 import { getSiteSettings } from "@/lib/public/settings";
+import { getPublicNavigation } from "@/lib/public/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -59,9 +60,10 @@ export async function generateMetadata({
 
 export default async function MemberWorkDetailPage({ params }: MemberWorkDetailPageProps) {
   const { slug } = await params;
-  const [work, siteSettings] = await Promise.all([
+  const [work, siteSettings, navItems] = await Promise.all([
     getPublicMemberWorkBySlug(slug),
     getSiteSettings(),
+    getPublicNavigation(),
   ]);
 
   if (!work) {
@@ -77,7 +79,7 @@ export default async function MemberWorkDetailPage({ params }: MemberWorkDetailP
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      <Header settings={siteSettings} />
+      <Header settings={siteSettings} navItems={navItems} />
 
       <main className="flex-grow">
         {/* Banner Atas & Breadcrumb */}

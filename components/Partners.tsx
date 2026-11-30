@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Building2, Handshake, ExternalLink, ChevronRight } from "lucide-react";
 import { PublicPartner } from "@/lib/public/partner";
 import { PartnerItem } from "@/data/landing";
@@ -208,13 +209,13 @@ export default function Partners({
         )}
 
         <div className="text-center mt-10 sm:mt-12">
-          <a
+          <Link
             href="/mitra-kerja/terdaftar"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-[#1E293B] hover:text-[#D97706] bg-white border border-[#E2E8F0] hover:border-[#D97706]/50 shadow-2xs hover:shadow-xs transition-all"
           >
             <span>Lihat Seluruh Direktori Mitra Terdaftar</span>
             <ChevronRight className="w-4 h-4 text-[#D97706]" aria-hidden="true" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

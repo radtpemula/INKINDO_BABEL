@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { getPublicNewsArchive } from "@/lib/public/news";
 import { getSiteSettings } from "@/lib/public/settings";
+import { getPublicNavigation } from "@/lib/public/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -55,7 +56,7 @@ export default async function RilisBeritaPage({ searchParams }: RilisBeritaPageP
   const category = (resolvedParams.kategori || "Semua").trim();
   const search = (resolvedParams.q || "").trim();
 
-  const [archiveData, siteSettings] = await Promise.all([
+  const [archiveData, siteSettings, navItems] = await Promise.all([
     getPublicNewsArchive({
       page,
       limit: 9,
@@ -63,13 +64,14 @@ export default async function RilisBeritaPage({ searchParams }: RilisBeritaPageP
       category,
     }),
     getSiteSettings(),
+    getPublicNavigation(),
   ]);
 
   const { articles, total, totalPages, categories } = archiveData;
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      <Header settings={siteSettings} />
+      <Header settings={siteSettings} navItems={navItems} />
 
       <main className="flex-grow">
         {/* Banner Header Halaman Arsip */}

@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ChevronRight, ArrowRight, MapPin, Phone, Mail, Clock } from "lucide-react";
 import { getSiteSettings } from "@/lib/public/settings";
+import { getPublicNavigation } from "@/lib/public/navigation";
 import { aboutData } from "@/data/landing";
 
 export const dynamic = "force-dynamic";
@@ -15,11 +16,14 @@ export const metadata: Metadata = {
 };
 
 export default async function ProfilPage() {
-  const siteSettings = await getSiteSettings();
+  const [siteSettings, navItems] = await Promise.all([
+    getSiteSettings(),
+    getPublicNavigation(),
+  ]);
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC]">
-      <Header settings={siteSettings} />
+      <Header settings={siteSettings} navItems={navItems} />
 
       <main className="flex-grow">
         {/* Banner Halaman Internal */}

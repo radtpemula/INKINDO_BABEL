@@ -14,6 +14,7 @@ import { getPublicLatestNews } from "@/lib/public/news";
 import { getSiteSettings } from "@/lib/public/settings";
 import { getPublicPartnersForHome } from "@/lib/public/partner";
 import { getFeaturedMemberWorksForHome } from "@/lib/public/member-work";
+import { getPublicNavigation } from "@/lib/public/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,7 @@ export default async function Home() {
     siteSettings,
     partners,
     featuredWorks,
+    navItems,
   ] = await Promise.all([
     getActiveHeroSlides(),
     getHeroSettings(),
@@ -32,11 +34,12 @@ export default async function Home() {
     getSiteSettings(),
     getPublicPartnersForHome(),
     getFeaturedMemberWorksForHome(4),
+    getPublicNavigation(),
   ]);
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      <Header settings={siteSettings} />
+      <Header settings={siteSettings} navItems={navItems} />
       <main className="flex-grow">
         <Hero slides={heroSlides} settings={heroSettings} />
         <StatisticsSection />

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { getPublicNewsBySlug, getRelatedNews } from "@/lib/public/news";
 import { getSiteSettings } from "@/lib/public/settings";
+import { getPublicNavigation } from "@/lib/public/navigation";
 import { parseArticleContent, sanitizeNewsHtml } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
@@ -55,9 +56,10 @@ export async function generateMetadata({
 
 export default async function ArticleDetailPage({ params }: ArticleDetailPageProps) {
   const { slug } = await params;
-  const [article, siteSettings] = await Promise.all([
+  const [article, siteSettings, navItems] = await Promise.all([
     getPublicNewsBySlug(slug, { incrementViews: true }),
     getSiteSettings(),
+    getPublicNavigation(),
   ]);
 
   if (!article) {
@@ -84,7 +86,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      <Header settings={siteSettings} />
+      <Header settings={siteSettings} navItems={navItems} />
 
       <main className="flex-grow">
         {/* Header Artikel & Breadcrumbs */}
