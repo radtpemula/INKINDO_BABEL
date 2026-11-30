@@ -1,12 +1,15 @@
 export interface SubNavItem {
   label: string;
   href: string;
+  target?: "_self" | "_blank";
+  subItems?: SubNavItem[];
 }
 
 export interface NavItem {
   label: string;
   href: string;
-  iconName?: "House" | "Building2" | "Scale" | "Newspaper" | "Gavel" | "Users" | "Handshake" | "CircleHelp" | "Phone" | "Home" | "HelpCircle";
+  target?: "_self" | "_blank";
+  iconName?: string;
   subItems?: SubNavItem[];
 }
 

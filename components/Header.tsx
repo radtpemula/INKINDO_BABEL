@@ -15,17 +15,22 @@ import {
   Gavel,
   Handshake,
   CircleHelp,
+  FileText,
+  Award,
+  BookOpen,
+  Calendar,
+  Globe,
+  ShieldCheck,
   LogIn,
   UserPlus,
   Menu,
   X,
-  ChevronDown,
-  ChevronRight,
   Mail,
   MapPin,
 } from "lucide-react";
-import { topBarData, navigationLinks, NavItem } from "@/data/landing";
+import { topBarData, type NavItem } from "@/data/landing";
 import type { PublicSiteSettings } from "@/lib/public/settings";
+import { DesktopNavItem, MobileNavItem } from "./header";
 
 const navIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   House,
@@ -40,13 +45,20 @@ const navIconMap: Record<string, React.ComponentType<{ className?: string }>> = 
   Handshake,
   CircleHelp,
   HelpCircle: CircleHelp,
+  FileText,
+  Award,
+  BookOpen,
+  Calendar,
+  Globe,
+  ShieldCheck,
 };
 
 interface HeaderProps {
   settings?: PublicSiteSettings;
+  navItems?: readonly NavItem[];
 }
 
-export default function Header({ settings }: HeaderProps = {}) {
+export default function Header({ settings, navItems }: HeaderProps = {}) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
@@ -54,6 +66,8 @@ export default function Header({ settings }: HeaderProps = {}) {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [expandedMobileMenus, setExpandedMobileMenus] = useState<Record<string, boolean>>({});
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const navLinks = navItems ?? [];
 
   const topbarPhone = settings?.topbar.phone ?? topBarData.phone;
   const topbarEmail = settings?.topbar.email ?? topBarData.email;
@@ -77,6 +91,17 @@ export default function Header({ settings }: HeaderProps = {}) {
     setMobileMenuOpen(false);
     setActiveDropdown(null);
   }
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveDropdown(null);
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const handleMouseEnter = (label: string) => {
     if (timeoutRef.current) {
@@ -105,9 +130,15 @@ export default function Header({ settings }: HeaderProps = {}) {
   const isItemActive = useCallback(
     (item: NavItem) => {
       if (item.href === "/" && pathname === "/") return true;
-      if (item.href !== "/" && pathname === item.href) return true;
+      if (item.href !== "/" && item.href !== "#" && pathname === item.href) return true;
       if (item.subItems) {
-        return item.subItems.some((sub) => pathname === sub.href);
+        return item.subItems.some((sub) => {
+          if (pathname === sub.href) return true;
+          if (sub.subItems) {
+            return sub.subItems.some((g) => pathname === g.href);
+          }
+          return false;
+        });
       }
       return false;
     },
@@ -188,128 +219,28 @@ export default function Header({ settings }: HeaderProps = {}) {
           )}
         </Link>
 
-        {/* Desktop Navigation Links with Single-Level Dropdowns */}
+        {/* Desktop Navigation Links with 3-Level Dropdowns & Flyouts */}
         <nav
           className="hidden xl:flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5 select-none shrink-0"
           aria-label="Navigasi Utama"
         >
-          {navigationLinks.map((link) => {
+          {navLinks.map((link) => {
             const IconComponent = link.iconName ? navIconMap[link.iconName] : null;
-            const hasSubmenu = Boolean(link.subItems && link.subItems.length > 0);
             const isActive = isItemActive(link);
             const isOpen = activeDropdown === link.label;
 
-            if (hasSubmenu) {
-              return (
-                <div
-                  key={link.label}
-                  className="relative"
-                  onMouseEnter={() => handleMouseEnter(link.label)}
-                  onMouseLeave={handleMouseLeave}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setActiveDropdown(isOpen ? null : link.label)}
-                    className={`group relative flex flex-col items-center justify-center text-center px-1.5 xl:px-2 2xl:px-2.5 py-1 transition-colors duration-200 rounded-md select-none caret-transparent cursor-pointer whitespace-nowrap shrink-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D97706] focus-visible:ring-offset-2 ${
-                      isActive || isOpen
-                        ? "text-[#D97706]"
-                        : "text-[#1E293B] hover:text-[#D97706]"
-                    }`}
-                    aria-expanded={isOpen}
-                    aria-haspopup="true"
-                  >
-                    {IconComponent && (
-                      <IconComponent
-                        className={`w-[19px] h-[19px] 2xl:w-[20.5px] 2xl:h-[20.5px] mb-1 shrink-0 pointer-events-none transition-transform duration-200 group-hover:scale-105 ${
-                          isActive || isOpen
-                            ? "text-[#D97706]"
-                            : "text-slate-500 group-hover:text-[#D97706]"
-                        }`}
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span className="text-[13.5px] 2xl:text-[14px] font-medium leading-tight select-none pointer-events-none whitespace-nowrap">
-                      <span className={isActive || isOpen ? "font-semibold" : ""}>
-                        {link.label}
-                      </span>
-                    </span>
-
-                    {/* Active underline indicator */}
-                    <span
-                      className={`absolute -bottom-1 left-1.5 right-1.5 h-0.5 bg-[#D97706] rounded-full transition-all duration-300 pointer-events-none ${
-                        isActive
-                          ? "opacity-100 scale-x-100"
-                          : "opacity-0 scale-x-0 group-hover:opacity-60 group-hover:scale-x-100"
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-
-                  {/* Dropdown Menu (Strictly Single Level - Compact) */}
-                  {isOpen && (
-                    <div
-                      className="absolute left-1/2 -translate-x-1/2 top-full pt-1.5 z-50 w-56 sm:w-60 animate-in fade-in slide-in-from-top-1 duration-150"
-                      role="menu"
-                      aria-orientation="vertical"
-                      aria-labelledby={link.label}
-                    >
-                      <div className="bg-white rounded-lg shadow-sm border border-[#E2E8F0] py-1 overflow-hidden">
-                        {link.subItems?.map((sub) => {
-                          const isSubActive = pathname === sub.href;
-                          return (
-                            <Link
-                              key={sub.label}
-                              href={sub.href}
-                              role="menuitem"
-                              className={`block px-3.5 py-1.5 text-xs xl:text-[13px] 2xl:text-[13.5px] transition-colors duration-150 select-none caret-transparent cursor-pointer ${
-                                isSubActive
-                                  ? "bg-[#F8FAFC] text-[#D97706] font-semibold"
-                                  : "text-[#1E293B] hover:bg-[#F8FAFC] hover:text-[#D97706]"
-                              }`}
-                            >
-                              <span>{sub.label}</span>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            }
-
-            // Direct link (no submenu: Beranda, Klinik Konsultasi, Hubungi Kami)
             return (
-              <Link
+              <DesktopNavItem
                 key={link.label}
-                href={link.href}
-                className={`group relative flex flex-col items-center justify-center text-center px-1.5 xl:px-2 2xl:px-2.5 py-1 transition-colors duration-200 rounded-md select-none caret-transparent cursor-pointer whitespace-nowrap shrink-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D97706] focus-visible:ring-offset-2 ${
-                  isActive ? "text-[#D97706]" : "text-[#1E293B] hover:text-[#D97706]"
-                }`}
-              >
-                {IconComponent && (
-                  <IconComponent
-                    className={`w-[19px] h-[19px] 2xl:w-[20.5px] 2xl:h-[20.5px] mb-1 shrink-0 pointer-events-none transition-transform duration-200 group-hover:scale-105 ${
-                      isActive
-                        ? "text-[#D97706]"
-                        : "text-slate-500 group-hover:text-[#D97706]"
-                    }`}
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="text-[13.5px] 2xl:text-[14px] font-medium leading-tight select-none pointer-events-none whitespace-nowrap">
-                  <span className={isActive ? "font-semibold" : ""}>{link.label}</span>
-                </span>
-
-                <span
-                  className={`absolute -bottom-1 left-1.5 right-1.5 h-0.5 bg-[#D97706] rounded-full transition-all duration-300 pointer-events-none ${
-                    isActive
-                      ? "opacity-100 scale-x-100"
-                      : "opacity-0 scale-x-0 group-hover:opacity-60 group-hover:scale-x-100"
-                  }`}
-                  aria-hidden="true"
-                />
-              </Link>
+                link={link}
+                pathname={pathname}
+                isActive={isActive}
+                isOpen={isOpen}
+                onOpen={() => handleMouseEnter(link.label)}
+                onClose={handleMouseLeave}
+                onToggle={() => setActiveDropdown(isOpen ? null : link.label)}
+                iconComponent={IconComponent}
+              />
             );
           })}
         </nav>
@@ -363,101 +294,22 @@ export default function Header({ settings }: HeaderProps = {}) {
       >
         <div className="px-4 pt-3 pb-6 space-y-3">
           <nav className="flex flex-col space-y-1 select-none" aria-label="Navigasi Seluler">
-            {navigationLinks.map((link) => {
+            {navLinks.map((link) => {
               const IconComponent = link.iconName ? navIconMap[link.iconName] : null;
-              const hasSubmenu = Boolean(link.subItems && link.subItems.length > 0);
               const isActive = isItemActive(link);
               const isExpanded = expandedMobileMenus[link.label] ?? false;
 
-              if (hasSubmenu) {
-                return (
-                  <div key={link.label} className="border-b border-[#E2E8F0] last:border-b-0 pb-1">
-                    <button
-                      type="button"
-                      onClick={() => toggleMobileSubmenu(link.label)}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-md transition-all duration-200 select-none caret-transparent cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D97706] ${
-                        isActive
-                          ? "bg-[#F8FAFC] text-[#D97706] font-semibold"
-                          : "text-[#1E293B] hover:bg-[#F8FAFC] hover:text-[#D97706]"
-                      }`}
-                      aria-expanded={isExpanded}
-                    >
-                      <span className="flex items-center gap-3 pointer-events-none select-none">
-                        {IconComponent && (
-                          <IconComponent
-                            className={`w-[19px] h-[19px] shrink-0 ${
-                              isActive ? "text-[#D97706]" : "text-slate-500"
-                            }`}
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span className="leading-none">{link.label}</span>
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-200 ${
-                          isExpanded ? "rotate-180 text-[#D97706]" : "text-slate-400"
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-
-                    {/* Collapsible Mobile Submenu (Strictly Single Level) */}
-                    {isExpanded && (
-                      <div className="pl-9 pr-3 py-1 space-y-1 bg-[#F8FAFC] rounded-md mt-1 border border-[#E2E8F0]">
-                        {link.subItems?.map((sub) => {
-                          const isSubActive = pathname === sub.href;
-                          return (
-                            <Link
-                              key={sub.label}
-                              href={sub.href}
-                              onClick={() => setMobileMenuOpen(false)}
-                              className={`flex items-center justify-between py-2 px-2 text-xs font-medium rounded transition-colors duration-150 ${
-                                isSubActive
-                                  ? "text-[#D97706] font-semibold bg-white"
-                                  : "text-slate-600 hover:text-[#D97706] hover:bg-white"
-                              }`}
-                            >
-                              <span>{sub.label}</span>
-                              <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                );
-              }
-
-              // Direct link in mobile menu
               return (
-                <Link
+                <MobileNavItem
                   key={link.label}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-md transition-all duration-200 select-none caret-transparent cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D97706] ${
-                    isActive
-                      ? "bg-[#F8FAFC] text-[#D97706] font-semibold border-l-4 border-[#D97706]"
-                      : "text-[#1E293B] hover:bg-[#F8FAFC] hover:text-[#D97706]"
-                  }`}
-                >
-                  <span className="flex items-center gap-3 pointer-events-none select-none">
-                    {IconComponent && (
-                      <IconComponent
-                        className={`w-[19px] h-[19px] shrink-0 ${
-                          isActive ? "text-[#D97706]" : "text-slate-500"
-                        }`}
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span className="leading-none">{link.label}</span>
-                  </span>
-                  <ChevronRight
-                    className={`w-4 h-4 transition-transform pointer-events-none ${
-                      isActive ? "text-[#D97706] translate-x-0.5" : "text-slate-400"
-                    }`}
-                    aria-hidden="true"
-                  />
-                </Link>
+                  link={link}
+                  pathname={pathname}
+                  isActive={isActive}
+                  isExpanded={isExpanded}
+                  onToggleExpand={() => toggleMobileSubmenu(link.label)}
+                  onCloseMobile={() => setMobileMenuOpen(false)}
+                  iconComponent={IconComponent}
+                />
               );
             })}
           </nav>
