@@ -14,6 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { StepItem } from "@/data/landing";
+import { Reveal } from "@/components/ui";
 
 const iconMap: Record<string, LucideIcon> = {
   UserPlus,
@@ -55,18 +56,20 @@ export default function ProcessStepsSection({
     <section id={id} className={`w-full ${paddingClass} border-b border-[#E2E8F0] ${backgroundClass}`}>
       <div className="max-w-[1280px] 2xl:max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
-          <span className="text-xs sm:text-[13px] uppercase tracking-widest text-[#D97706] font-bold block mb-2.5">
-            {badge}
-          </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#0F172A] tracking-tight">
-            {title}
-          </h2>
-          <div className="w-14 h-1 bg-[#D97706] mx-auto mt-4 mb-4 rounded-full" />
-          <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
-            {description}
-          </p>
-        </div>
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
+            <span className="text-xs sm:text-[13px] uppercase tracking-widest text-[#D97706] font-bold block mb-2.5">
+              {badge}
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#0F172A] tracking-tight">
+              {title}
+            </h2>
+            <div className="w-14 h-1 bg-[#D97706] mx-auto mt-4 mb-4 rounded-full" />
+            <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+              {description}
+            </p>
+          </div>
+        </Reveal>
 
         {/* 4 Process Step Circles */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8 xl:gap-10 justify-items-center">
@@ -80,7 +83,8 @@ export default function ProcessStepsSection({
             const outerRing = isAmberTheme ? "border-[#E2E8F0] group-hover:border-[#D97706]/50" : "border-[#E2E8F0] group-hover:border-slate-400";
 
             return (
-              <div key={step.number} className="flex flex-col items-center text-center group w-full max-w-[270px] xl:max-w-[290px]">
+              <Reveal key={step.number} delayMs={idx * 80} className="w-full flex justify-center">
+                <div className="flex flex-col items-center text-center group w-full max-w-[270px] xl:max-w-[290px]">
                 {/* 180-195px Circle */}
                 <div className="mb-6 relative">
                   <div
@@ -102,22 +106,25 @@ export default function ProcessStepsSection({
                     {step.description}
                   </p>
                 </div>
-              </div>
+                </div>
+              </Reveal>
             );
           })}
         </div>
 
         {/* Optional Section CTA */}
         {ctaText && ctaHref && (
-          <div className="mt-14 sm:mt-16 text-center">
-            <Link
-              href={ctaHref}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0F172A] hover:text-[#D97706] transition group"
-            >
-              <span>{ctaText}</span>
-              <ArrowRight className="w-4 h-4 text-[#D97706] group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-            </Link>
-          </div>
+          <Reveal delayMs={220}>
+            <div className="mt-14 sm:mt-16 text-center">
+              <Link
+                href={ctaHref}
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0F172A] hover:text-[#D97706] transition group"
+              >
+                <span>{ctaText}</span>
+                <ArrowRight className="w-4 h-4 text-[#D97706] group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
         )}
       </div>
     </section>

@@ -11,7 +11,15 @@ const iconMap = {
   CheckCircle2,
 };
 
-function StatCard({ item, isVisible }: { item: StatisticItem; isVisible: boolean }) {
+function StatCard({
+  item,
+  isVisible,
+  delayMs,
+}: {
+  item: StatisticItem;
+  isVisible: boolean;
+  delayMs: number;
+}) {
   const [currentValue, setCurrentValue] = useState(0);
   const Icon = iconMap[item.iconName] || Building2;
 
@@ -49,7 +57,12 @@ function StatCard({ item, isVisible }: { item: StatisticItem; isVisible: boolean
   }, [isVisible, item.value]);
 
   return (
-    <div className="group relative bg-white rounded-xl p-6 sm:p-7 xl:p-8 border border-[#E2E8F0] shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
+    <div
+      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
+      className={`reveal-base ${
+        isVisible ? "reveal-visible" : "reveal-hidden-up"
+      } group relative bg-white rounded-xl p-6 sm:p-7 xl:p-8 border border-[#E2E8F0] shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-0.5`}
+    >
       {/* Top subtle highlight */}
       <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#1E293B] rounded-t-xl group-hover:bg-[#D97706] transition-colors" />
 
@@ -119,8 +132,8 @@ export default function StatisticsSection() {
     >
       <div className="max-w-[1280px] 2xl:max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-7">
-          {statisticsData.map((item) => (
-            <StatCard key={item.id} item={item} isVisible={hasAnimated} />
+          {statisticsData.map((item, idx) => (
+            <StatCard key={item.id} item={item} isVisible={hasAnimated} delayMs={idx * 75} />
           ))}
         </div>
       </div>

@@ -59,6 +59,108 @@ html {
   }
 }
 
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dropdownEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes flyoutEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(-4px, 0, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroBadgePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.18);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+.animate-dropdown-enter {
+  animation: dropdownEnter 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: top center;
+}
+
+.animate-flyout-enter {
+  animation: flyoutEnter 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: top left;
+}
+
+.animate-hero-dot {
+  animation: heroBadgePulse 2.8s ease-in-out infinite;
+}
+
+.reveal-base {
+  transition-property: opacity, transform;
+  transition-duration: 520ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-hidden-up {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+.reveal-hidden-down {
+  opacity: 0;
+  transform: translate3d(0, -16px, 0);
+}
+
+.reveal-hidden-none {
+  opacity: 0;
+  transform: none;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 .animate-marquee-scroll {
   animation: marquee-scroll var(--marquee-duration, 42s) linear infinite;
   will-change: transform;
@@ -70,9 +172,25 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee-scroll {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-scroll,
+  .animate-fade-in-up,
+  .animate-fade-in,
+  .animate-dropdown-enter,
+  .animate-flyout-enter,
+  .animate-hero-dot {
     animation: none !important;
     transform: none !important;
+  }
+  .reveal-base,
+  .reveal-hidden-up,
+  .reveal-hidden-down,
+  .reveal-hidden-none {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
   .marquee-viewport {
     overflow-x: auto !important;

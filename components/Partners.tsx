@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Building2, Handshake, ExternalLink, ChevronRight } from "lucide-react";
 import { PublicPartner } from "@/lib/public/partner";
 import { PartnerItem } from "@/data/landing";
+import { Reveal } from "@/components/ui";
 
 export type PartnerDisplayItem = PublicPartner | PartnerItem;
 
@@ -127,22 +128,24 @@ export default function Partners({
       className={`relative w-full ${bgClass} py-16 sm:py-20 xl:py-24 border-b border-[#E2E8F0] overflow-hidden`}
     >
       <div className="relative max-w-[1280px] 2xl:max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-[#0F172A] text-xs sm:text-[13px] font-bold tracking-wider uppercase mb-2.5">
-            <Handshake className="w-4 h-4 text-[#D97706]" aria-hidden="true" />
-            <span>{subtitle}</span>
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-[#0F172A] text-xs sm:text-[13px] font-bold tracking-wider uppercase mb-2.5">
+              <Handshake className="w-4 h-4 text-[#D97706]" aria-hidden="true" />
+              <span>{subtitle}</span>
+            </div>
+
+            <h2 className="text-xl sm:text-2xl lg:text-3xl xl:text-[34px] font-black text-[#0F172A] tracking-tight">
+              {title}
+            </h2>
+
+            <p className="text-xs sm:text-sm lg:text-base text-[#64748B] mt-2 max-w-lg mx-auto leading-relaxed">
+              Terhubung dengan kementerian teknis, lembaga sertifikasi, dan asosiasi profesi dalam ekosistem jasa konsultansi nasional.
+            </p>
+
+            <div className="w-12 h-1 bg-[#D97706] mx-auto mt-3.5 rounded-full" />
           </div>
-
-          <h2 className="text-xl sm:text-2xl lg:text-3xl xl:text-[34px] font-black text-[#0F172A] tracking-tight">
-            {title}
-          </h2>
-
-          <p className="text-xs sm:text-sm lg:text-base text-[#64748B] mt-2 max-w-lg mx-auto leading-relaxed">
-            Terhubung dengan kementerian teknis, lembaga sertifikasi, dan asosiasi profesi dalam ekosistem jasa konsultansi nasional.
-          </p>
-
-          <div className="w-12 h-1 bg-[#D97706] mx-auto mt-3.5 rounded-full" />
-        </div>
+        </Reveal>
 
         {partners.length === 0 ? (
           <div className="py-12 text-center text-sm text-[#64748B] bg-white rounded-xl border border-[#E2E8F0] max-w-md mx-auto">
@@ -208,15 +211,17 @@ export default function Partners({
           </div>
         )}
 
-        <div className="text-center mt-10 sm:mt-12">
-          <Link
-            href="/mitra-kerja/terdaftar"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-[#1E293B] hover:text-[#D97706] bg-white border border-[#E2E8F0] hover:border-[#D97706]/50 shadow-2xs hover:shadow-xs transition-all"
-          >
-            <span>Lihat Seluruh Direktori Mitra Terdaftar</span>
-            <ChevronRight className="w-4 h-4 text-[#D97706]" aria-hidden="true" />
-          </Link>
-        </div>
+        <Reveal delayMs={120}>
+          <div className="text-center mt-10 sm:mt-12">
+            <Link
+              href="/mitra-kerja/terdaftar"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-[#1E293B] hover:text-[#D97706] bg-white border border-[#E2E8F0] hover:border-[#D97706]/50 shadow-2xs hover:shadow-xs transition-all"
+            >
+              <span>Lihat Seluruh Direktori Mitra Terdaftar</span>
+              <ChevronRight className="w-4 h-4 text-[#D97706] transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

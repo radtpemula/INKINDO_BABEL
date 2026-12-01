@@ -267,21 +267,30 @@ export default function Hero({ slides = [], settings }: HeroProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
           
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#1E293B] text-slate-300 text-xs sm:text-[13px] font-semibold tracking-wider uppercase mb-4 sm:mb-4.5 border border-slate-700">
-              <span className="w-2 h-2 rounded-full bg-[#D97706]" aria-hidden="true" />
+            <div className="animate-fade-in-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#1E293B] text-slate-300 text-xs sm:text-[13px] font-semibold tracking-wider uppercase mb-4 sm:mb-4.5 border border-slate-700">
+              <span className="w-2 h-2 rounded-full bg-[#D97706] animate-hero-dot" aria-hidden="true" />
               <span>{heroContent.badge}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-[52px] xl:text-[56px] 2xl:text-[58px] font-black tracking-tight leading-[1.12] text-white mb-4.5 sm:mb-5">
+            <h1
+              style={{ animationDelay: "70ms" }}
+              className="animate-fade-in-up text-3xl sm:text-5xl lg:text-[52px] xl:text-[56px] 2xl:text-[58px] font-black tracking-tight leading-[1.12] text-white mb-4.5 sm:mb-5"
+            >
               {heroContent.titlePrefix}{" "}
               <span className="text-[#D97706]">{heroContent.titleAccent}</span>
             </h1>
 
-            <p className="text-base sm:text-lg lg:text-[19px] xl:text-[20.5px] text-slate-300 leading-relaxed mb-6 sm:mb-7 max-w-2xl font-normal">
+            <p
+              style={{ animationDelay: "140ms" }}
+              className="animate-fade-in-up text-base sm:text-lg lg:text-[19px] xl:text-[20.5px] text-slate-300 leading-relaxed mb-6 sm:mb-7 max-w-2xl font-normal"
+            >
               {heroContent.description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 mb-7 sm:mb-8 w-full sm:w-auto">
+            <div
+              style={{ animationDelay: "200ms" }}
+              className="animate-fade-in-up flex flex-wrap items-center gap-4 mb-7 sm:mb-8 w-full sm:w-auto"
+            >
               <Link
                 href={heroContent.primaryCtaHref}
                 className="group relative inline-flex items-center justify-center gap-2.5 bg-[#D97706] hover:bg-[#B45309] text-white text-sm xl:text-base font-bold tracking-wide uppercase px-7 xl:px-8 py-3.5 xl:py-4 rounded-lg h-[50px] xl:h-[54px] 2xl:h-[56px] transition-all duration-200 shadow-sm active:translate-y-0 focus:outline-hidden focus:ring-2 focus:ring-[#D97706]"
@@ -298,7 +307,10 @@ export default function Hero({ slides = [], settings }: HeroProps) {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 sm:pt-5.5 border-t border-slate-800 w-full text-xs sm:text-[13px] xl:text-sm text-slate-300 font-medium">
+            <div
+              style={{ animationDelay: "260ms" }}
+              className="animate-fade-in-up grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 sm:pt-5.5 border-t border-slate-800 w-full text-xs sm:text-[13px] xl:text-sm text-slate-300 font-medium"
+            >
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="w-4.5 h-4.5 text-[#D97706] shrink-0" aria-hidden="true" />
                 <span>{heroCards.highlight1Text}</span>
@@ -358,7 +370,7 @@ export default function Hero({ slides = [], settings }: HeroProps) {
           </div>
 
           <div className="lg:col-span-5 w-full">
-            <div className="relative mx-auto max-w-[480px] lg:max-w-none">
+            <div style={{ animationDelay: "160ms" }} className="animate-fade-in-up relative mx-auto max-w-[480px] lg:max-w-none">
               <div className="relative rounded-2xl bg-[#1E293B] p-5 sm:p-6 xl:p-7 border border-slate-700 shadow-md overflow-hidden">
                 <div className="flex items-center justify-between border-b border-slate-700 pb-3 sm:pb-3.5 mb-4">
                   <div className="flex items-center gap-3">

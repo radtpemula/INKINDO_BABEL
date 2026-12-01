@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Phone, Mail, MapPin, Printer, Shield, ChevronRight } from "lucide-react";
 import { footerData } from "@/data/landing";
 import type { PublicSiteSettings } from "@/lib/public/settings";
+import { Reveal } from "@/components/ui";
 
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -63,7 +64,8 @@ export default function Footer({ settings }: FooterProps = {}) {
   return (
     <footer id="footer" className="w-full bg-[#0F172A] text-slate-300 border-t border-slate-800">
       <div className="max-w-[1280px] 2xl:max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 pt-18 sm:pt-20 pb-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14">
+        <Reveal direction="none">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14">
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-lg bg-[#1E293B] flex items-center justify-center text-white font-extrabold text-xl border border-slate-700">
@@ -216,7 +218,8 @@ export default function Footer({ settings }: FooterProps = {}) {
               </div>
             </address>
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         <div className="mt-14 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-[13px] text-slate-400">
           <p>{copyright}</p>

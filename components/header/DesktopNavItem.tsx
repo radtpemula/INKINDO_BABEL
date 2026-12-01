@@ -111,7 +111,7 @@ export function DesktopNavItem({
 
         {isOpen && (
           <div
-            className="absolute left-1/2 -translate-x-1/2 top-full pt-1.5 z-50 w-56 sm:w-60 animate-in fade-in slide-in-from-top-1 duration-150"
+            className="absolute left-1/2 -translate-x-1/2 top-full pt-1.5 z-50 w-56 sm:w-60 animate-dropdown-enter"
             role="menu"
             aria-orientation="vertical"
             aria-labelledby={link.label}

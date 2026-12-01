@@ -17,7 +17,7 @@ export function DesktopSubFlyout({
 }: DesktopSubFlyoutProps) {
   return (
     <div
-      className={`absolute top-0 z-50 w-52 sm:w-56 animate-in fade-in duration-150 ${
+      className={`absolute top-0 z-50 w-52 sm:w-56 animate-flyout-enter ${
         flyoutSide === "left" ? "right-full mr-1.5" : "left-full ml-1.5"
       }`}
       role="menu"

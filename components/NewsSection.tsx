@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { newsArticles } from "@/data/landing";
 import type { PublicNewsArticle } from "@/lib/public/news";
+import { Reveal } from "@/components/ui";
 
 interface NewsSectionProps {
   initialArticles?: PublicNewsArticle[];
@@ -76,29 +77,33 @@ export default function NewsSection({ initialArticles }: NewsSectionProps) {
       className="relative w-full bg-white py-18 sm:py-22 lg:py-26 xl:py-28 border-b border-[#E2E8F0] overflow-hidden"
     >
       <div className="relative max-w-[1280px] 2xl:max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-[#0F172A] text-xs sm:text-[13px] font-bold tracking-wider uppercase mb-3.5">
-              <Sparkles className="w-4 h-4 text-[#D97706]" aria-hidden="true" />
-              <span>Kabar Terkini & Publikasi</span>
+        <Reveal>
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-[#0F172A] text-xs sm:text-[13px] font-bold tracking-wider uppercase mb-3.5">
+                <Sparkles className="w-4 h-4 text-[#D97706]" aria-hidden="true" />
+                <span>Kabar Terkini & Publikasi</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[42px] font-black text-[#0F172A] tracking-tight">
+                Berita & Informasi Organisasi
+              </h2>
+              <p className="text-xs sm:text-sm lg:text-base text-[#64748B] mt-2.5 max-w-2xl leading-relaxed">
+                Ikuti perkembangan regulasi, kegiatan musyawarah keprofesian, dan warta strategis jasa konsultansi di Kepulauan Bangka Belitung.
+              </p>
+              <div className="w-14 h-1 bg-[#D97706] mt-4 rounded-full" />
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[42px] font-black text-[#0F172A] tracking-tight">
-              Berita & Informasi Organisasi
-            </h2>
-            <p className="text-xs sm:text-sm lg:text-base text-[#64748B] mt-2.5 max-w-2xl leading-relaxed">
-              Ikuti perkembangan regulasi, kegiatan musyawarah keprofesian, dan warta strategis jasa konsultansi di Kepulauan Bangka Belitung.
-            </p>
-            <div className="w-14 h-1 bg-[#D97706] mt-4 rounded-full" />
-          </div>
 
-          <Link
-            href="/berita-informasi/rilis-berita"
-            className="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F172A] hover:text-[#D97706] transition-colors shrink-0 self-start md:self-auto py-1"
-          >
-            <span>Lihat Semua Berita</span>
-            <ArrowRight className="w-4 h-4 text-[#D97706] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-          </Link>
-        </div>
+            <Link
+              href="/berita-informasi/rilis-berita"
+              className="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F172A] hover:text-[#D97706] transition-colors shrink-0 self-start md:self-auto py-1"
+            >
+              <span>Lihat Semua Berita</span>
+              <ArrowRight className="w-4 h-4 text-[#D97706] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </div>
+        </Reveal>
+        </Reveal>
 
         <div className="mb-10 sm:mb-12 space-y-4">
           <form
@@ -200,7 +205,8 @@ export default function NewsSection({ initialArticles }: NewsSectionProps) {
                 : "/berita-informasi/rilis-berita";
 
               return (
-                <article className="group relative bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] overflow-hidden hover:shadow-lg transition-all duration-300">
+                <Reveal delayMs={80}>
+                  <article className="group relative bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] overflow-hidden hover:shadow-lg transition-all duration-300">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
                     <div className="lg:col-span-7 relative min-h-[240px] sm:min-h-[320px] lg:min-h-[380px] xl:min-h-[420px] bg-[#0F172A] flex flex-col items-center justify-center p-8 sm:p-10 text-center overflow-hidden">
                       {featuredArticle.coverImagePath ? (
@@ -285,7 +291,8 @@ export default function NewsSection({ initialArticles }: NewsSectionProps) {
                       </div>
                     </div>
                   </div>
-                </article>
+                  </article>
+                </Reveal>
               );
             })()}
 
@@ -301,16 +308,16 @@ export default function NewsSection({ initialArticles }: NewsSectionProps) {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                  {secondaryArticles.map((article) => {
+                  {secondaryArticles.map((article, idx) => {
                     const articleHref = article.slug
                       ? `/berita-informasi/rilis-berita/${article.slug}`
                       : "/berita-informasi/rilis-berita";
 
                     return (
-                      <article
-                        key={article.id}
-                        className="group bg-white rounded-xl border border-[#E2E8F0] overflow-hidden flex flex-col justify-between hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
-                      >
+                      <Reveal key={article.id} delayMs={idx * 70} className="h-full">
+                        <article
+                          className="group bg-white rounded-xl border border-[#E2E8F0] overflow-hidden flex flex-col justify-between h-full hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+                        >
                         <div className="h-48 sm:h-54 xl:h-60 bg-[#F8FAFC] border-b border-[#E2E8F0] flex flex-col items-center justify-center p-5 text-center relative overflow-hidden group-hover:bg-slate-100 transition-colors">
                           {article.coverImagePath ? (
                             <>
@@ -375,7 +382,8 @@ export default function NewsSection({ initialArticles }: NewsSectionProps) {
                             </span>
                           </div>
                         </div>
-                      </article>
+                        </article>
+                      </Reveal>
                     );
                   })}
                 </div>

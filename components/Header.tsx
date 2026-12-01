@@ -288,11 +288,15 @@ export default function Header({ settings, navItems }: HeaderProps = {}) {
 
       {/* Mobile Menu Accordion Drawer */}
       <div
-        className={`xl:hidden overflow-y-auto max-h-[80vh] transition-all duration-300 ease-in-out border-t border-[#E2E8F0] bg-white ${
-          mobileMenuOpen ? "block opacity-100 shadow-lg" : "hidden opacity-0 pointer-events-none"
+        aria-hidden={!mobileMenuOpen}
+        className={`xl:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-in-out bg-white ${
+          mobileMenuOpen
+            ? "grid-rows-[1fr] opacity-100 shadow-lg border-t border-[#E2E8F0]"
+            : "grid-rows-[0fr] opacity-0 pointer-events-none invisible"
         }`}
       >
-        <div className="px-4 pt-3 pb-6 space-y-3">
+        <div className="overflow-hidden">
+          <div className="max-h-[80vh] overflow-y-auto px-4 pt-3 pb-6 space-y-3">
           <nav className="flex flex-col space-y-1 select-none" aria-label="Navigasi Seluler">
             {navLinks.map((link) => {
               const IconComponent = link.iconName ? navIconMap[link.iconName] : null;
@@ -333,6 +337,7 @@ export default function Header({ settings, navItems }: HeaderProps = {}) {
               <UserPlus className="w-4 h-4 shrink-0 pointer-events-none" aria-hidden="true" />
               <span className="leading-none pointer-events-none">Registrasi</span>
             </Link>
+          </div>
           </div>
         </div>
       </div>
