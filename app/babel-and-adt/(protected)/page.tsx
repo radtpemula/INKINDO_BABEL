@@ -40,6 +40,10 @@ export default async function AdminDashboardPage(): Promise<React.JSX.Element> {
     const [
       heroTotal,
       heroActive,
+      navTotal,
+      navActive,
+      navMainMenus,
+      navSubmenus,
       newsTotal,
       newsPublished,
       worksTotal,
@@ -50,6 +54,10 @@ export default async function AdminDashboardPage(): Promise<React.JSX.Element> {
     ] = await Promise.all([
       prisma.heroSlide.count(),
       prisma.heroSlide.count({ where: { isActive: true } }),
+      prisma.navigationItem.count(),
+      prisma.navigationItem.count({ where: { isActive: true } }),
+      prisma.navigationItem.count({ where: { parentId: null } }),
+      prisma.navigationItem.count({ where: { parentId: { not: null } } }),
       prisma.newsArticle.count(),
       prisma.newsArticle.count({ where: { isPublished: true } }),
       prisma.memberWork.count(),
@@ -93,6 +101,13 @@ export default async function AdminDashboardPage(): Promise<React.JSX.Element> {
         total: heroTotal,
         active: heroActive,
         inactive: Math.max(0, heroTotal - heroActive),
+      },
+      navigation: {
+        total: navTotal,
+        active: navActive,
+        inactive: Math.max(0, navTotal - navActive),
+        mainMenus: navMainMenus,
+        submenus: navSubmenus,
       },
       news: {
         total: newsTotal,

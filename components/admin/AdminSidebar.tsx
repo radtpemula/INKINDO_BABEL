@@ -146,7 +146,9 @@ export function AdminSidebar({
               )}
 
               <div className="space-y-1">
-                {section.items.map((item) => {
+                {section.items
+                  .filter((item) => !item.hidden)
+                  .map((item) => {
                   const isActive = activeItemId === item.id;
                   const itemContent = (
                     <>

@@ -10,6 +10,7 @@ import {
 import { logoutAdminAction } from "@/lib/auth/actions";
 import {
   SlidersHorizontal,
+  Menu,
   Newspaper,
   Briefcase,
   Handshake,
@@ -152,7 +153,82 @@ export function AdminDashboardClient({
             </div>
           </div>
 
-          {/* 2. Berita & Publikasi */}
+          {/* 2. Menu & Submenu */}
+          <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700/80 rounded-xl p-5 sm:p-6 shadow-xs flex flex-col justify-between transition-colors">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#D97706] shrink-0">
+                    <Menu className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h2 className="text-sm sm:text-base font-bold text-slate-100">
+                      Menu &amp; Submenu
+                    </h2>
+                    <span className="text-[11px] text-slate-400">
+                      Pengelolaan Navigasi Website
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-3xl font-black text-slate-100 font-mono tracking-tight tabular-nums">
+                    {overviewData?.navigation.total ?? 0}
+                  </span>
+                  <span className="text-xs font-medium text-slate-400">
+                    Total Menu &amp; Submenu
+                  </span>
+                </div>
+              </div>
+
+              {/* Status Breakdown & Structure */}
+              <div className="space-y-2 pt-1 border-t border-slate-800/80 text-xs">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Aktif: {overviewData?.navigation.active ?? 0}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/60 text-slate-400 font-medium">
+                    <XCircle className="w-3.5 h-3.5 text-slate-500" />
+                    <span>Nonaktif: {overviewData?.navigation.inactive ?? 0}</span>
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+                  <span>
+                    Menu Utama:{" "}
+                    <strong className="text-slate-300 font-medium tabular-nums">
+                      {overviewData?.navigation.mainMenus ?? 0}
+                    </strong>
+                  </span>
+                  <span>•</span>
+                  <span>
+                    Submenu:{" "}
+                    <strong className="text-slate-300 font-medium tabular-nums">
+                      {overviewData?.navigation.submenus ?? 0}
+                    </strong>
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Kelola struktur navigasi website hingga tiga tingkatan.
+              </p>
+            </div>
+
+            <div className="pt-5 mt-4 border-t border-slate-800/80">
+              <Link
+                href="/babel-and-adt/navigation"
+                className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
+              >
+                <span>Kelola Menu &amp; Submenu</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* 3. Berita & Publikasi */}
           <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700/80 rounded-xl p-5 sm:p-6 shadow-xs flex flex-col justify-between transition-colors">
             <div className="space-y-4">
               <div className="flex items-center justify-between">

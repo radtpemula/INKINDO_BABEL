@@ -38,6 +38,7 @@ export interface AdminNavItem {
   iconName: AdminIconName;
   href?: string;
   badge?: string;
+  hidden?: boolean;
   children?: Omit<AdminNavItem, "children">[];
 }
 
@@ -51,6 +52,13 @@ export interface DashboardOverviewData {
     total: number;
     active: number;
     inactive: number;
+  };
+  navigation: {
+    total: number;
+    active: number;
+    inactive: number;
+    mainMenus: number;
+    submenus: number;
   };
   news: {
     total: number;
@@ -143,11 +151,13 @@ export const defaultAdminNavSections: AdminNavSection[] = [
         id: "regulations",
         label: "Dokumen & Peraturan",
         iconName: "FileCheck",
+        hidden: true,
       },
       {
         id: "tenders",
         label: "Informasi Lelang / Tender",
         iconName: "Gavel",
+        hidden: true,
       },
     ],
   },
