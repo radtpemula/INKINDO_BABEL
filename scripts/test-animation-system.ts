@@ -181,6 +181,7 @@ test("6. DynamicPage templates render PageHero/Breadcrumb animations without hid
     const html = renderToStaticMarkup(el);
     assert(html.includes("animate-fade-in-up"), `${tpl}: PageHero title must use animate-fade-in-up`);
     assert(html.includes("animate-fade-in"), `${tpl}: Breadcrumb must use animate-fade-in`);
+    assert(html.includes("animate-content-fade-up"), `${tpl}: ContentRenderer must use animate-content-fade-up`);
     assert(html.includes("Konten utama Tiptap tetap tampil."), `${tpl}: Main content must render visibly`);
     assert(!html.includes("<article class=\"reveal-hidden"), `${tpl}: Main article must not be hidden`);
   }
@@ -223,6 +224,22 @@ test("8. AdminDashboardClient and AdminSidebar do not use scroll-reveal", () => 
   assert(!sidebar.includes("useInViewOnce") && !sidebar.includes("<Reveal"), "Sidebar must not use scroll-reveal");
 });
 
+test("9. ContentRenderer uses CSS-only contentFadeUp keyed by slug with reduced-motion support", () => {
+  const css = fs.readFileSync(path.join(process.cwd(), "app", "globals.css"), "utf8");
+  const renderer = fs.readFileSync(
+    path.join(process.cwd(), "components", "dynamic-pages", "ContentRenderer.tsx"),
+    "utf8"
+  );
+  assert(css.includes("@keyframes contentFadeUp"), "globals.css must define contentFadeUp");
+  assert(css.includes("translate3d(0, 8px, 0)"), "contentFadeUp must translate max 8px vertically");
+  assert(css.includes(".animate-content-fade-up"), "globals.css must define .animate-content-fade-up");
+  assert(css.includes("380ms ease-out 50ms both"), "animation must be 380ms ease-out 50ms both");
+  const reducedSection = css.split("@media (prefers-reduced-motion: reduce)")[1] ?? "";
+  assert(reducedSection.includes(".animate-content-fade-up"), "reduced-motion must disable .animate-content-fade-up");
+  assert(renderer.includes("key={page.slug}"), "ContentRenderer must key wrapper by page.slug");
+  assert(renderer.includes("animate-content-fade-up"), "ContentRenderer must apply animate-content-fade-up");
+  assert(!renderer.includes("useInViewOnce") && !renderer.includes("useEffect"), "ContentRenderer must stay CSS-only");
+});
 
 
 console.log(`\nTotal: ${passed} passed, ${failed} failed`);

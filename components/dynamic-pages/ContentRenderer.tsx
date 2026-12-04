@@ -24,7 +24,8 @@ export function ContentRenderer({ page }: ContentRendererProps) {
   if (page.isRichText) {
     return (
       <div
-        className="article-rich-content pt-2"
+        key={page.slug}
+        className="article-rich-content pt-2 animate-content-fade-up"
         dangerouslySetInnerHTML={{ __html: page.sanitizedHtml }}
       />
     );
@@ -36,7 +37,10 @@ export function ContentRenderer({ page }: ContentRendererProps) {
     .filter(Boolean);
 
   return (
-    <div className="article-plain-content text-[#1E293B] leading-relaxed pt-2 space-y-4">
+    <div
+      key={page.slug}
+      className="article-plain-content text-[#1E293B] leading-relaxed pt-2 space-y-4 animate-content-fade-up"
+    >
       {plainParagraphs.map((para, index) => (
         <p key={index} className="text-base text-[#1E293B] leading-relaxed whitespace-pre-line">
           {para}
