@@ -41,8 +41,8 @@ const NavigationDeleteDialogContent: React.FC<NavigationDeleteDialogContentProps
   const isDynamicPage = target.destinationKind === "DYNAMIC_PAGE" && Boolean(target.pageInfo);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
-      <div className="w-full max-w-md p-6 rounded-xl bg-[#1E293B] border border-slate-700 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-modal-backdrop">
+      <div className="w-full max-w-md p-6 rounded-xl bg-[#1E293B] border border-slate-700 shadow-2xl animate-modal-panel">
         <div className="flex items-center gap-3 text-red-400 mb-3">
           <AlertTriangle className="w-6 h-6 shrink-0" />
           <h3 className="text-base font-bold text-white">Konfirmasi Hapus Menu</h3>

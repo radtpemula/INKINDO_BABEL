@@ -124,7 +124,7 @@ export function AdminSidebar({
               type="button"
               onClick={onToggleCollapse}
               title={collapsed ? "Perluas menu sidebar" : "Ciutkan menu sidebar"}
-              className="hidden lg:flex p-1 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-md transition-colors"
+              className="hidden lg:flex p-1 text-slate-400 hover:text-slate-100 hover:bg-slate-800 active:scale-95 rounded-md transition-all duration-150"
             >
               {collapsed ? (
                 <ChevronRight className="w-4 h-4" />
@@ -176,7 +176,7 @@ export function AdminSidebar({
                     </>
                   );
 
-                  const commonClasses = `w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-all duration-150 select-none cursor-pointer group focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/40 ${
+                  const commonClasses = `w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-all duration-150 active:scale-[0.98] select-none cursor-pointer group focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/40 ${
                     collapsed ? "justify-center px-0" : ""
                   } ${
                     isActive

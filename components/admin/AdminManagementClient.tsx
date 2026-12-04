@@ -242,7 +242,7 @@ export function AdminManagementClient({
       {notification && (
         <div
           role="status"
-          className={`mb-6 p-4 rounded-xl border flex items-center justify-between text-xs animate-in fade-in duration-200 ${
+          className={`mb-6 p-4 rounded-xl border flex items-center justify-between text-xs animate-fade-in ${
             notification.type === "success"
               ? "bg-emerald-950/40 border-emerald-500/30 text-emerald-300"
               : "bg-red-950/40 border-red-500/30 text-red-300"
@@ -550,8 +550,8 @@ export function AdminManagementClient({
 
       {/* ================= MODAL 1: TAMBAH ADMINISTRATOR ================= */}
       {isAddOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-xl w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs animate-modal-backdrop">
+          <div className="bg-[#0F172A] border border-slate-800 rounded-xl w-full max-w-md shadow-2xl overflow-hidden animate-modal-panel">
             {/* Modal Header */}
             <div className="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -692,8 +692,8 @@ export function AdminManagementClient({
 
       {/* ================= MODAL 2: UBAH DATA ADMINISTRATOR ================= */}
       {editTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-xl w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs animate-modal-backdrop">
+          <div className="bg-[#0F172A] border border-slate-800 rounded-xl w-full max-w-md shadow-2xl overflow-hidden animate-modal-panel">
             <div className="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
@@ -797,8 +797,8 @@ export function AdminManagementClient({
 
       {/* ================= MODAL 3: RESET PASSWORD ================= */}
       {resetTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-xl w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs animate-modal-backdrop">
+          <div className="bg-[#0F172A] border border-slate-800 rounded-xl w-full max-w-md shadow-2xl overflow-hidden animate-modal-panel">
             <div className="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
@@ -884,8 +884,8 @@ export function AdminManagementClient({
 
       {/* ================= MODAL 4: KONFIRMASI STATUS AKTIF ================= */}
       {toggleTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs">
-          <div className="bg-[#0F172A] border border-slate-800 rounded-xl w-full max-w-sm shadow-2xl p-5 animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs animate-modal-backdrop">
+          <div className="bg-[#0F172A] border border-slate-800 rounded-xl w-full max-w-sm shadow-2xl p-5 animate-modal-panel">
             <div className="flex items-center gap-3 mb-4">
               <div
                 className={`w-10 h-10 rounded-xl flex items-center justify-center ${

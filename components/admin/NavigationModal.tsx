@@ -134,8 +134,8 @@ function NavigationModalContent({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
-      <div className="w-full max-w-xl bg-[#1E293B] border border-slate-700/80 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-modal-backdrop">
+      <div className="w-full max-w-xl bg-[#1E293B] border border-slate-700/80 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-modal-panel">
         <NavigationModalHeader
           isEditMode={isEditMode}
           isSubmitting={isSubmitting}

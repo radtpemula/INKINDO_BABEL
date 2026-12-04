@@ -182,8 +182,8 @@ const DynamicPageModalContent: React.FC<DynamicPageModalContentProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
-      <div className="w-full max-w-4xl max-h-[90vh] my-auto flex flex-col rounded-2xl bg-[#1E293B] border border-slate-700 shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs overflow-y-auto animate-modal-backdrop">
+      <div className="w-full max-w-4xl max-h-[90vh] my-auto flex flex-col rounded-2xl bg-[#1E293B] border border-slate-700 shadow-2xl overflow-hidden animate-modal-panel">
         <div className="p-4 sm:p-5 flex items-center justify-between border-b border-slate-800 bg-slate-900/60 shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400">

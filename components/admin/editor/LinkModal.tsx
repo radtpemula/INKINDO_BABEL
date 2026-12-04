@@ -125,9 +125,9 @@ const LinkModalContent: React.FC<LinkModalProps> = ({
       aria-modal="true"
       aria-labelledby="link-modal-title"
       onKeyDown={handleDialogKeyDown}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-modal-backdrop"
     >
-      <div className="bg-slate-900 border border-slate-700/80 rounded-xl shadow-2xl w-full max-w-md overflow-hidden text-slate-100">
+      <div className="bg-slate-900 border border-slate-700/80 rounded-xl shadow-2xl w-full max-w-md overflow-hidden text-slate-100 animate-modal-panel">
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-slate-950/40">
           <div className="flex items-center gap-2 text-amber-400 font-semibold text-sm">
             <Link2 className="w-4 h-4" />

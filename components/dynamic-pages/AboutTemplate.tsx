@@ -102,7 +102,7 @@ export function AboutTemplate({ page, navItems, navContext }: AboutTemplateProps
             {highlights && highlights.length > 0 && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {highlights.map((h, i) => (
-                  <div key={i} className="p-4 rounded-lg bg-amber-500/5 border border-amber-500/20 flex items-start gap-3">
+                  <div key={i} className="p-4 rounded-lg bg-amber-500/5 border border-amber-500/20 flex items-start gap-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs hover:border-amber-500/40">
                     <Building2 className="w-5 h-5 text-[#D97706] shrink-0 mt-0.5" />
                     <span className="text-xs sm:text-sm text-slate-800 font-medium">{h}</span>
                   </div>
@@ -141,15 +141,15 @@ export function AboutTemplate({ page, navItems, navContext }: AboutTemplateProps
               <div className="pt-3 border-t border-slate-100">
                 <Link
                   href="/hubungi-kami"
-                  className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-[#0F172A] text-white hover:bg-[#1E293B] text-xs font-semibold transition-colors"
+                  className="group/btn inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-[#0F172A] text-white hover:bg-[#1E293B] active:scale-[0.99] text-xs font-semibold transition-all duration-150"
                 >
                   Hubungi Sekretariat
-                  <ArrowRight className="w-3.5 h-3.5 text-[#D97706]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#D97706] transition-transform duration-150 group-hover/btn:translate-x-0.5" />
                 </Link>
               </div>
             </div>
 
-            <div className="bg-[#1E293B] text-white rounded-xl p-6 shadow-xs">
+            <div className="bg-[#1E293B] text-white rounded-xl p-6 shadow-xs transition-all duration-200 hover:shadow-md">
               <span className="text-xs font-bold text-[#D97706] uppercase tracking-wider block mb-1">
                 Layanan Anggota
               </span>
@@ -161,9 +161,9 @@ export function AboutTemplate({ page, navItems, navContext }: AboutTemplateProps
               </p>
               <Link
                 href="/klinik-konsultasi"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#D97706] hover:text-[#B45309] transition-colors"
+                className="group/link inline-flex items-center gap-1.5 text-xs font-bold text-[#D97706] hover:text-[#B45309] transition-colors"
               >
-                Klinik Konsultasi <ArrowRight className="w-3.5 h-3.5" />
+                Klinik Konsultasi <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover/link:translate-x-0.5" />
               </Link>
             </div>
           </aside>

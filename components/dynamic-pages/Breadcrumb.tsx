@@ -22,7 +22,7 @@ export function Breadcrumb({ title, items }: BreadcrumbProps) {
         ];
 
   return (
-    <nav aria-label="Breadcrumb" className="mb-3">
+    <nav aria-label="Breadcrumb" className="mb-3 animate-fade-in">
       <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-300">
         {segments.map((segment, idx) => (
           <li

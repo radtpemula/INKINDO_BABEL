@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Wrench, CheckCircle2, PhoneCall, HelpCircle, FileCheck } from "lucide-react";
+import { Reveal } from "@/components/ui";
 import { PageHero } from "./PageHero";
 import { ContentRenderer } from "./ContentRenderer";
 import type { DynamicPageNavContext } from "./navigation-context";
@@ -50,9 +51,10 @@ export function ServicesTemplate({ page, navContext }: ServicesTemplateProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {steps.map((step, idx) => (
-                <div
+                <Reveal
                   key={idx}
-                  className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-xs relative flex flex-col justify-between hover:border-amber-300 transition-colors"
+                  delayMs={Math.min(idx, 5) * 70}
+                  className="bg-white rounded-xl border border-[#E2E8F0] p-6 shadow-xs relative flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md hover:border-amber-300 transition-all duration-200"
                 >
                   <div className="space-y-3">
                     <span className="w-10 h-10 rounded-lg bg-[#0F172A] text-[#D97706] font-black text-sm flex items-center justify-center border border-slate-700">
@@ -65,7 +67,7 @@ export function ServicesTemplate({ page, navContext }: ServicesTemplateProps) {
                       {step.description}
                     </p>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </section>
@@ -131,14 +133,14 @@ export function ServicesTemplate({ page, navContext }: ServicesTemplateProps) {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/klinik-konsultasi"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-bold transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#D97706] hover:bg-[#B45309] active:scale-[0.98] text-white text-xs font-bold transition-all duration-150 shadow-sm"
             >
               <HelpCircle className="w-4 h-4" />
               Klinik Konsultasi
             </Link>
             <Link
               href="/hubungi-kami"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-white text-xs font-semibold border border-slate-700 transition-all duration-150"
             >
               <PhoneCall className="w-4 h-4 text-[#D97706]" />
               Hubungi Sekretariat

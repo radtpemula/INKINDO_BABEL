@@ -1586,8 +1586,8 @@ export function HeroManagementClient({
       {/* MODAL: TAMBAH / EDIT SLIDE GAMBAR                   */}
         {/* ==================================================== */}
         {isModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs">
-            <div className="bg-[#1E293B] border border-slate-700 rounded-xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs animate-modal-backdrop">
+            <div className="bg-[#1E293B] border border-slate-700 rounded-xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col max-h-[90vh] animate-modal-panel">
               {/* Modal Header */}
               <div className="flex items-center justify-between px-5 py-4 border-b border-slate-700">
                 <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
@@ -1697,8 +1697,8 @@ export function HeroManagementClient({
         {/* MODAL: KONFIRMASI HAPUS SLIDE                        */}
         {/* ==================================================== */}
         {deleteConfirmTarget && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs">
-            <div className="bg-[#1E293B] border border-rose-900/60 rounded-xl w-full max-w-md overflow-hidden shadow-2xl p-5 space-y-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs animate-modal-backdrop">
+            <div className="bg-[#1E293B] border border-rose-900/60 rounded-xl w-full max-w-md overflow-hidden shadow-2xl p-5 space-y-4 animate-modal-panel">
               <div className="flex items-center gap-3 text-rose-400">
                 <AlertCircle className="w-6 h-6 shrink-0" />
                 <h3 className="text-sm font-bold text-white">Konfirmasi Hapus Slide</h3>

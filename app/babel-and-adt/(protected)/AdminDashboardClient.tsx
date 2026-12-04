@@ -96,7 +96,7 @@ export function AdminDashboardClient({
         {/* Content Management Overview Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 xl:gap-6">
           {/* 1. Hero Beranda */}
-          <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700/80 rounded-xl p-5 sm:p-6 shadow-xs flex flex-col justify-between transition-colors">
+          <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700 rounded-xl p-5 sm:p-6 shadow-xs hover:shadow-md hover:shadow-slate-950/50 flex flex-col justify-between transition-all duration-150">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -145,7 +145,7 @@ export function AdminDashboardClient({
             <div className="pt-5 mt-4 border-t border-slate-800/80">
               <Link
                 href="/babel-and-adt/hero"
-                className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
+                className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 active:scale-[0.99] border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
               >
                 <span>Kelola Hero</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5" />
@@ -154,7 +154,7 @@ export function AdminDashboardClient({
           </div>
 
           {/* 2. Menu & Submenu */}
-          <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700/80 rounded-xl p-5 sm:p-6 shadow-xs flex flex-col justify-between transition-colors">
+          <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700 rounded-xl p-5 sm:p-6 shadow-xs hover:shadow-md hover:shadow-slate-950/50 flex flex-col justify-between transition-all duration-150">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -220,7 +220,7 @@ export function AdminDashboardClient({
             <div className="pt-5 mt-4 border-t border-slate-800/80">
               <Link
                 href="/babel-and-adt/navigation"
-                className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
+                className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 active:scale-[0.99] border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
               >
                 <span>Kelola Menu &amp; Submenu</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5" />
@@ -229,7 +229,7 @@ export function AdminDashboardClient({
           </div>
 
           {/* 3. Berita & Publikasi */}
-          <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700/80 rounded-xl p-5 sm:p-6 shadow-xs flex flex-col justify-between transition-colors">
+          <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700 rounded-xl p-5 sm:p-6 shadow-xs hover:shadow-md hover:shadow-slate-950/50 flex flex-col justify-between transition-all duration-150">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -278,7 +278,7 @@ export function AdminDashboardClient({
             <div className="pt-5 mt-4 border-t border-slate-800/80">
               <Link
                 href="/babel-and-adt/news"
-                className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
+                className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 active:scale-[0.99] border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
               >
                 <span>Kelola Berita</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5" />
@@ -287,7 +287,7 @@ export function AdminDashboardClient({
           </div>
 
           {/* 3. Karya Anggota */}
-          <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700/80 rounded-xl p-5 sm:p-6 shadow-xs flex flex-col justify-between transition-colors">
+          <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700 rounded-xl p-5 sm:p-6 shadow-xs hover:shadow-md hover:shadow-slate-950/50 flex flex-col justify-between transition-all duration-150">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -344,7 +344,7 @@ export function AdminDashboardClient({
             <div className="pt-5 mt-4 border-t border-slate-800/80">
               <Link
                 href="/babel-and-adt/member-works"
-                className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
+                className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 active:scale-[0.99] border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
               >
                 <span>Kelola Karya Anggota</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5" />
@@ -353,7 +353,7 @@ export function AdminDashboardClient({
           </div>
 
           {/* 4. Mitra Kerja */}
-          <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700/80 rounded-xl p-5 sm:p-6 shadow-xs flex flex-col justify-between transition-colors">
+          <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700 rounded-xl p-5 sm:p-6 shadow-xs hover:shadow-md hover:shadow-slate-950/50 flex flex-col justify-between transition-all duration-150">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -402,7 +402,7 @@ export function AdminDashboardClient({
             <div className="pt-5 mt-4 border-t border-slate-800/80">
               <Link
                 href="/babel-and-adt/partners"
-                className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
+                className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 active:scale-[0.99] border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
               >
                 <span>Kelola Mitra Kerja</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5" />
@@ -411,7 +411,7 @@ export function AdminDashboardClient({
           </div>
 
           {/* 5. Pengaturan Website */}
-          <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700/80 rounded-xl p-5 sm:p-6 shadow-xs flex flex-col justify-between transition-colors">
+          <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700 rounded-xl p-5 sm:p-6 shadow-xs hover:shadow-md hover:shadow-slate-950/50 flex flex-col justify-between transition-all duration-150">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -469,7 +469,7 @@ export function AdminDashboardClient({
             <div className="pt-5 mt-4 border-t border-slate-800/80">
               <Link
                 href="/babel-and-adt/settings"
-                className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
+                className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 active:scale-[0.99] border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
               >
                 <span>Buka Pengaturan</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5" />
@@ -479,7 +479,7 @@ export function AdminDashboardClient({
 
           {/* 6. Manajemen Admin (SUPER_ADMIN Only) */}
           {overviewData?.admins && (
-            <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700/80 rounded-xl p-5 sm:p-6 shadow-xs flex flex-col justify-between transition-colors">
+            <div className="bg-[#0F172A] border border-slate-800 hover:border-slate-700 rounded-xl p-5 sm:p-6 shadow-xs hover:shadow-md hover:shadow-slate-950/50 flex flex-col justify-between transition-all duration-150">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -551,7 +551,7 @@ export function AdminDashboardClient({
               <div className="pt-5 mt-4 border-t border-slate-800/80">
                 <Link
                   href="/babel-and-adt/admin"
-                  className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
+                  className="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-[#D97706] hover:text-slate-950 active:scale-[0.99] border border-slate-800 hover:border-[#D97706] transition-all duration-150 group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-500/50"
                 >
                   <span>Kelola Admin</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5" />

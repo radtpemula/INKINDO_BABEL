@@ -123,7 +123,7 @@ function SubmenuTreeItem({ item, currentPath }: SubmenuTreeItemProps) {
           target={item.target || "_self"}
           rel={isExternal ? "noopener noreferrer" : undefined}
           aria-current={isActive ? "page" : undefined}
-          className={`flex items-center justify-between px-5 py-3.5 transition-colors focus:outline-hidden focus-visible:underline ${
+          className={`group flex items-center justify-between px-5 py-3.5 transition-colors duration-150 focus:outline-hidden focus-visible:underline ${
             isActive
               ? "font-bold text-[#0F172A] bg-slate-50 border-l-4 border-l-[#D97706]"
               : "font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-50 border-l-4 border-l-transparent"
@@ -131,7 +131,7 @@ function SubmenuTreeItem({ item, currentPath }: SubmenuTreeItemProps) {
         >
           <span className="truncate">{item.label}</span>
           <ChevronRight
-            className={`w-4 h-4 shrink-0 ${isActive ? "text-[#D97706]" : "text-slate-300"}`}
+            className={`w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 ${isActive ? "text-[#D97706]" : "text-slate-300 group-hover:text-slate-400"}`}
             aria-hidden="true"
           />
         </Link>
@@ -157,7 +157,7 @@ function SubmenuTreeItem({ item, currentPath }: SubmenuTreeItemProps) {
                     target={grandchild.target || "_self"}
                     rel={isGrandchildExternal ? "noopener noreferrer" : undefined}
                     aria-current={isGrandchildActive ? "page" : undefined}
-                    className={`flex items-center justify-between pl-9 pr-5 py-2.5 text-xs transition-colors focus:outline-hidden focus-visible:underline ${
+                    className={`group flex items-center justify-between pl-9 pr-5 py-2.5 text-xs transition-colors duration-150 focus:outline-hidden focus-visible:underline ${
                       isGrandchildActive
                         ? "font-bold text-[#0F172A] bg-slate-100/80 border-l-4 border-l-[#D97706]"
                         : "font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-50 border-l-4 border-l-transparent"
@@ -165,8 +165,8 @@ function SubmenuTreeItem({ item, currentPath }: SubmenuTreeItemProps) {
                   >
                     <span className="truncate">{grandchild.label}</span>
                     <ChevronRight
-                      className={`w-3.5 h-3.5 shrink-0 ${
-                        isGrandchildActive ? "text-[#D97706]" : "text-slate-300"
+                      className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 ${
+                        isGrandchildActive ? "text-[#D97706]" : "text-slate-300 group-hover:text-slate-400"
                       }`}
                       aria-hidden="true"
                     />

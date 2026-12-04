@@ -9,6 +9,14 @@ import ProcessStepsSection from "../components/ProcessStepsSection";
 import MemberWorks from "../components/MemberWorks";
 import Partners from "../components/Partners";
 import Footer from "../components/Footer";
+import {
+  AboutTemplate,
+  OrganizationTemplate,
+  ServicesTemplate,
+  ArticleTemplate,
+  GeneralTemplate,
+} from "../components/dynamic-pages";
+import type { PublicDynamicPage } from "../lib/public/dynamic-pages";
 import { membershipSteps, mainPartners, memberWorks } from "../data/landing";
 
 let passed = 0;
@@ -67,9 +75,13 @@ test("3. globals.css defines required keyframes and prefers-reduced-motion overr
     "@keyframes dropdownEnter",
     "@keyframes flyoutEnter",
     "@keyframes heroBadgePulse",
+    "@keyframes modalBackdropEnter",
+    "@keyframes modalPanelEnter",
     ".animate-fade-in-up",
     ".animate-dropdown-enter",
     ".animate-flyout-enter",
+    ".animate-modal-backdrop",
+    ".animate-modal-panel",
     ".reveal-base",
     ".reveal-visible",
     "@media (prefers-reduced-motion: reduce)",
@@ -118,6 +130,100 @@ test("5. Homepage sections and Footer render cleanly via SSR", () => {
   assert(partnersHtml.includes("reveal-base"), "Partners must render Reveal wrapper");
   assert(footerHtml.includes("reveal-base"), "Footer must render Reveal wrapper");
 });
+
+function createMockDynamicPage(template: PublicDynamicPage["template"]): PublicDynamicPage {
+  return {
+    id: `uji-${template.toLowerCase()}`,
+    title: `Judul Uji ${template}`,
+    slug: `uji/${template.toLowerCase()}`,
+    template,
+    category: "Kategori Uji",
+    excerpt: "Ringkasan uji halaman dinamis.",
+    rawContent: "<!--inkindo-content:v1:html-->\n<p>Konten utama Tiptap tetap tampil.</p>",
+    sanitizedHtml: "<p>Konten utama Tiptap tetap tampil.</p>",
+    isRichText: true,
+    isSupported: true,
+    customDataJson: {
+      members: [{ name: "Ketua Uji", role: "Ketua" }],
+      steps: [{ stepNumber: 1, title: "Langkah 1", description: "Deskripsi 1" }],
+      requirements: ["Syarat 1"],
+    },
+    coverImagePath: null,
+    coverImageAlt: null,
+    metaTitle: null,
+    metaDescription: null,
+    publishedAt: "2026-12-01",
+    views: 10,
+  };
+}
+
+test("6. DynamicPage templates render PageHero/Breadcrumb animations without hiding article content", () => {
+  const templates: readonly PublicDynamicPage["template"][] = [
+    "ABOUT",
+    "ORGANIZATION",
+    "SERVICES",
+    "ARTICLE",
+    "GENERAL",
+  ];
+  for (const tpl of templates) {
+    const page = createMockDynamicPage(tpl);
+    const el =
+      tpl === "ABOUT"
+        ? React.createElement(AboutTemplate, { page })
+        : tpl === "ORGANIZATION"
+          ? React.createElement(OrganizationTemplate, { page })
+          : tpl === "SERVICES"
+            ? React.createElement(ServicesTemplate, { page })
+            : tpl === "ARTICLE"
+              ? React.createElement(ArticleTemplate, { page })
+              : React.createElement(GeneralTemplate, { page });
+
+    const html = renderToStaticMarkup(el);
+    assert(html.includes("animate-fade-in-up"), `${tpl}: PageHero title must use animate-fade-in-up`);
+    assert(html.includes("animate-fade-in"), `${tpl}: Breadcrumb must use animate-fade-in`);
+    assert(html.includes("Konten utama Tiptap tetap tampil."), `${tpl}: Main content must render visibly`);
+    assert(!html.includes("<article class=\"reveal-hidden"), `${tpl}: Main article must not be hidden`);
+  }
+});
+
+test("7. Admin modals use animate-modal-backdrop/panel without dead animate-in classes", () => {
+  const modalFiles = [
+    "components/admin/editor/LinkModal.tsx",
+    "components/admin/NavigationModal.tsx",
+    "components/admin/DynamicPageModal.tsx",
+    "components/admin/NavigationDeleteDialog.tsx",
+    "components/admin/DynamicPageDeleteModal.tsx",
+    "components/admin/NewsManagementClient.tsx",
+    "components/admin/AdminManagementClient.tsx",
+    "components/admin/HeroManagementClient.tsx",
+    "components/admin/MemberWorkManagementClient.tsx",
+    "components/admin/PartnerManagementClient.tsx",
+    "components/admin/SiteSettingsClient.tsx",
+  ];
+
+  for (const relPath of modalFiles) {
+    const src = fs.readFileSync(path.join(process.cwd(), relPath), "utf8");
+    assert(src.includes("animate-modal-backdrop"), `${relPath} missing animate-modal-backdrop`);
+    assert(src.includes("animate-modal-panel"), `${relPath} missing animate-modal-panel`);
+    assert(!src.includes("animate-in "), `${relPath} must not contain dead animate-in`);
+    assert(!src.includes("zoom-in-95"), `${relPath} must not contain dead zoom-in-95`);
+  }
+});
+
+test("8. AdminDashboardClient and AdminSidebar do not use scroll-reveal", () => {
+  const dash = fs.readFileSync(
+    path.join(process.cwd(), "app/babel-and-adt/(protected)/AdminDashboardClient.tsx"),
+    "utf8"
+  );
+  const sidebar = fs.readFileSync(
+    path.join(process.cwd(), "components/admin/AdminSidebar.tsx"),
+    "utf8"
+  );
+  assert(!dash.includes("useInViewOnce") && !dash.includes("<Reveal"), "Dashboard must not use scroll-reveal");
+  assert(!sidebar.includes("useInViewOnce") && !sidebar.includes("<Reveal"), "Sidebar must not use scroll-reveal");
+});
+
+
 
 console.log(`\nTotal: ${passed} passed, ${failed} failed`);
 if (failed > 0) {

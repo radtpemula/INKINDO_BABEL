@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { Users, Shield, FileText } from "lucide-react";
 import { getSafeMemberPhotoUrl } from "@/lib/security/image-path";
+import { Reveal } from "@/components/ui";
 import { PageHero } from "./PageHero";
 import { ContentRenderer } from "./ContentRenderer";
 import type { DynamicPageNavContext } from "./navigation-context";
@@ -73,9 +74,10 @@ export function OrganizationTemplate({ page, navContext }: OrganizationTemplateP
               {members.map((member, index) => {
                 const safePhotoUrl = getSafeMemberPhotoUrl(member.photoUrl);
                 return (
-                  <div
+                  <Reveal
                     key={index}
-                    className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-xs flex flex-col items-center text-center hover:border-amber-300 transition-colors"
+                    delayMs={Math.min(index, 7) * 60}
+                    className="bg-white rounded-xl border border-[#E2E8F0] p-5 shadow-xs flex flex-col items-center text-center hover:-translate-y-0.5 hover:shadow-md hover:border-amber-300 transition-all duration-200"
                   >
                     <div className="relative w-24 h-24 rounded-full overflow-hidden bg-slate-100 border-2 border-[#D97706]/40 mb-3 flex items-center justify-center">
                       {safePhotoUrl ? (
@@ -101,7 +103,7 @@ export function OrganizationTemplate({ page, navContext }: OrganizationTemplateP
                         {member.department}
                       </p>
                     )}
-                  </div>
+                  </Reveal>
                 );
               })}
             </div>
