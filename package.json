@@ -33,7 +33,9 @@
     "test:tiptap-phase3": "tsx scripts/test-tiptap-phase3.ts",
     "test:org-photo-url": "tsx scripts/test-organization-photo-url.ts",
     "test:hero-breadcrumb": "tsx scripts/test-hero-breadcrumb.ts",
-    "test:animation": "tsx scripts/test-animation-system.ts"
+    "test:animation": "tsx scripts/test-animation-system.ts",
+    "test:dynamic-page-excerpt": "tsx scripts/test-dynamic-page-excerpt.ts",
+    "test:dynamic-page-optional": "tsx scripts/test-dynamic-page-optional-fields.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

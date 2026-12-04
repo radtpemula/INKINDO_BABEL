@@ -5,7 +5,10 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { normalizeSlug } from "@/lib/security/reserved-routes";
-import { findInvalidOrganizationMemberPhotoError } from "@/lib/security/image-path";
+import {
+  findInvalidOrganizationMemberPhotoError,
+  isValidMemberPhotoUrl,
+} from "@/lib/security/image-path";
 import { getCurrentAdmin, type AuthenticatedAdmin } from "@/lib/auth/server";
 import { sanitizeNewsHtml } from "@/lib/security/content-sanitizer";
 import {
@@ -143,6 +146,28 @@ export async function getReferencingNavigationItems(
   return rows.filter((r) => normalizeSlug(r.path) === normalized);
 }
 
+export function normalizeOptionalText(value: string | null | undefined): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+export function validateOptionalCoverImagePath(
+  coverImagePath: string | null | undefined
+): { readonly valid: true } | { readonly valid: false; readonly error: string } {
+  const normalized = normalizeOptionalText(coverImagePath);
+  if (normalized === null) {
+    return { valid: true };
+  }
+  if (!isValidMemberPhotoUrl(normalized)) {
+    return {
+      valid: false,
+      error: "Jalur gambar sampul tidak valid. Gunakan path internal /uploads/... atau /images/... berformat .jpg, .jpeg, .png, atau .webp.",
+    };
+  }
+  return { valid: true };
+}
+
 export function buildCreatePagePayload(params: {
   readonly title: string;
   readonly slug: string;
@@ -157,14 +182,14 @@ export function buildCreatePagePayload(params: {
     title,
     slug,
     template,
-    category: input.category?.trim() || null,
-    excerpt: input.excerpt?.trim() || null,
+    category: normalizeOptionalText(input.category),
+    excerpt: normalizeOptionalText(input.excerpt),
     content: finalContent,
     customData,
-    coverImagePath: input.coverImagePath?.trim() || null,
-    coverImageAlt: input.coverImageAlt?.trim() || title,
-    metaTitle: input.metaTitle?.trim() || title,
-    metaDescription: input.metaDescription?.trim() || input.excerpt?.trim() || null,
+    coverImagePath: normalizeOptionalText(input.coverImagePath),
+    coverImageAlt: normalizeOptionalText(input.coverImageAlt),
+    metaTitle: normalizeOptionalText(input.metaTitle),
+    metaDescription: normalizeOptionalText(input.metaDescription),
     isPublished,
     publishedAt: isPublished ? new Date() : null,
   };
@@ -193,14 +218,14 @@ export function buildUpdatePagePayload(params: {
     title,
     slug: finalSlug,
     template: input.template && VALID_TEMPLATES.includes(input.template) ? input.template : existing.template,
-    category: input.category !== undefined ? (input.category ? input.category.trim() : null) : existing.category,
-    excerpt: input.excerpt !== undefined ? (input.excerpt ? input.excerpt.trim() : null) : existing.excerpt,
+    category: input.category !== undefined ? normalizeOptionalText(input.category) : existing.category,
+    excerpt: input.excerpt !== undefined ? normalizeOptionalText(input.excerpt) : existing.excerpt,
     content: finalContent,
     customData,
-    coverImagePath: input.coverImagePath !== undefined ? (input.coverImagePath ? input.coverImagePath.trim() : null) : existing.coverImagePath,
-    coverImageAlt: input.coverImageAlt !== undefined ? (input.coverImageAlt ? input.coverImageAlt.trim() : null) : existing.coverImageAlt,
-    metaTitle: input.metaTitle !== undefined ? (input.metaTitle ? input.metaTitle.trim() : null) : existing.metaTitle,
-    metaDescription: input.metaDescription !== undefined ? (input.metaDescription ? input.metaDescription.trim() : null) : existing.metaDescription,
+    coverImagePath: input.coverImagePath !== undefined ? normalizeOptionalText(input.coverImagePath) : existing.coverImagePath,
+    coverImageAlt: input.coverImageAlt !== undefined ? normalizeOptionalText(input.coverImageAlt) : existing.coverImageAlt,
+    metaTitle: input.metaTitle !== undefined ? normalizeOptionalText(input.metaTitle) : existing.metaTitle,
+    metaDescription: input.metaDescription !== undefined ? normalizeOptionalText(input.metaDescription) : existing.metaDescription,
     isPublished,
     publishedAt,
   };

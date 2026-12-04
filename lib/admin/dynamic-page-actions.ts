@@ -26,6 +26,7 @@ import {
   sanitizeAndEncodeContent,
   mapPageItem,
   validateCustomDataJson,
+  validateOptionalCoverImagePath,
   getReferencingNavigationItems,
   buildCreatePagePayload,
   buildUpdatePagePayload,
@@ -98,6 +99,11 @@ export async function createDynamicPageAction(
       return { success: false, error: customDataRes.error };
     }
     const customData = customDataRes.data;
+
+    const coverCheck = validateOptionalCoverImagePath(input.coverImagePath);
+    if (!coverCheck.valid) {
+      return { success: false, error: coverCheck.error };
+    }
 
     const finalContent = sanitizeAndEncodeContent(input.content?.trim() || "");
     const isPublished = Boolean(input.isPublished);
@@ -180,6 +186,13 @@ export async function updateDynamicPageAction(
       const customDataRes = validateCustomDataJson(existing.customData, nextTemplate);
       if (!customDataRes.valid) {
         return { success: false, error: customDataRes.error };
+      }
+    }
+
+    if (input.coverImagePath !== undefined) {
+      const coverCheck = validateOptionalCoverImagePath(input.coverImagePath);
+      if (!coverCheck.valid) {
+        return { success: false, error: coverCheck.error };
       }
     }
 
