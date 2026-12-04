@@ -96,6 +96,7 @@ export const TIPTAP_EDITOR_SCOPED_CSS = `
     color: inherit;
   }
   .tiptap mark {
+    color: inherit;
     border-radius: 0.25rem;
     padding: 0.125rem 0.25rem;
     box-decoration-break: clone;
