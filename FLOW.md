@@ -1,5 +1,7 @@
 # FLOW.md — Alur Pengembangan & Pengalaman Website INKINDO BABEL
 
+> Snapshot 4 Desember 2026 berdasarkan laporan Codex hingga main `aa42f27`; Member Portal masih rancangan. Detail aktual perlu diverifikasi terhadap kode bila relevan.
+
 ## 1. Alur Tata Letak Beranda Aktual (Homepage Layout Flow)
 
 Berdasarkan implementasi kode pada `app/page.tsx`, seksi beranda disusun dalam satu alur linier yang berkesinambungan dengan ritme latar belakang selang-seling (putih `#FFFFFF` dan abu-abu halus `#F8FAFC`):
@@ -8,7 +10,7 @@ Berdasarkan implementasi kode pada `app/page.tsx`, seksi beranda disusun dalam s
 Pengunjung Membuka Beranda (/)
   ↓
 1. Header / Navbar
-   (Topbar kontak, logo INKINDO BABEL, 9 menu navigasi, tombol Login & Registrasi)
+   (Topbar kontak, logo INKINDO BABEL, navigasi dinamis maksimal 3 level, tombol Login & Registrasi)
   ↓
 2. Hero Section
    (Headline resmi, tombol CTA, kisi blueprint CAD SVG, slideshow background, kartu visual kanan, sub-banner kemitraan)
@@ -20,7 +22,7 @@ Pengunjung Membuka Beranda (/)
    (4 langkah lingkaran pendaftaran anggota baru)
   ↓
 5. AboutSection (Latar Abu-abu #F8FAFC)
-   (Profil organisasi, visi & misi, kartu kredensial LPJK/BNSP)
+   (Profil organisasi, visi & misi (tanpa kartu kredensial kiri))
   ↓
 6. RenewalSteps (Latar Putih)
    (4 langkah lingkaran perpanjangan keanggotaan)
@@ -47,6 +49,8 @@ Pengunjung Membuka Beranda (/)
 
 ## 2. Alur Navigasi & Arsitektur Halaman Publik
 
+Pohon berikut adalah contoh rute bawaan/statis, bukan daftar menu aktif saat ini. Navbar mengikuti NavigationItem di database; tidak ada fallback otomatis saat kosong. DynamicPage terbit dapat ditautkan melalui CMS.
+
 ```text
 Halaman Publik:
 ├── Beranda (/)                                     -> Dynamic Server Component
@@ -70,7 +74,7 @@ Halaman Publik:
 │   └── Ketentuan, Daftar, Login                    -> Sub-halaman (PlaceholderLayout)
 ├── Klinik Konsultasi (/klinik-konsultasi)          -> Sub-halaman (PlaceholderLayout)
 ├── Hubungi Kami (/hubungi-kami)                    -> Sub-halaman (PlaceholderLayout)
-└── Portal Login Anggota (/login)                   -> Halaman login anggota publik
+└── Portal Login Anggota (/login)                   -> Placeholder login anggota (rencana Tahap 1)
 ```
 
 ---
@@ -91,11 +95,13 @@ Memeriksa cookie 'inkindo_admin_session' via getCurrentAdmin()
   └── Sesi Terverifikasi (Admin Aktif)
         ↓
       Render Dashboard Shell (Sidebar, Header, Main Content)
-        ├── /babel-and-adt                 -> Ringkasan Metrik Sistem & Panduan CLI
+        ├── /babel-and-adt                 -> Ringkasan metrik, termasuk Menu & Submenu
         ├── /babel-and-adt/hero            -> Manajemen Hero Slideshow, Background, & Kartu
         ├── /babel-and-adt/news            -> Manajemen Berita & Publikasi (CRUD & Tiptap Editor)
         ├── /babel-and-adt/partners        -> Manajemen Mitra Kerja (CRUD, Reorder, & Upload-on-Submit)
         ├── /babel-and-adt/member-works    -> Manajemen Karya Anggota (CRUD, Reorder, Featured Toggle)
+        ├── /babel-and-adt/navigation      -> CMS navigasi 3 level
+        ├── /babel-and-adt/pages           -> CMS DynamicPage dan Tiptap
         ├── /babel-and-adt/settings        -> Pengaturan Website (Identitas, Kontak, Topbar, Footer, Medsos)
         └── /babel-and-adt/admin           -> Manajemen Akun Admin (Khusus SUPER_ADMIN)
 ```
@@ -171,12 +177,12 @@ Admin Memilih Berkas Gambar (JPEG/PNG/WebP maks 5 MB) pada Modal
 
 ---
 
-## 5. Alur Khusus Gambar Inline Editor Tiptap (Artikel Berita)
+## 5. Alur Khusus Gambar Inline Editor Tiptap (Berita & DynamicPage)
 
-Gambar inline di dalam artikel berita dikelola dengan aturan draft-safety yang ketat untuk mencegah terhapusnya gambar yang sedang diedit:
+Gambar inline di dalam berita dan DynamicPage dikelola dengan aturan draft-safety yang ketat untuk mencegah terhapusnya gambar yang sedang diedit:
 
 ```text
-Admin Membuka Editor Berita -> Klik "Sisipkan Gambar" pada Toolbar
+Admin Membuka Editor Berita atau DynamicPage -> Klik "Sisipkan Gambar" pada Toolbar
   ↓
 Pilih berkas JPEG/PNG/WebP, isi Alt (wajib), Caption (opsional), Ukuran, & Alignment
   ↓
@@ -201,12 +207,12 @@ Skenario Selama Penulisan & Penyuntingan:
   └── Administrator Menekan "Simpan Artikel" (Submit):
         ↓
       Konten artikel disanitasi server (whitelist tag & attribute, isolasi path)
-      Server Action create/update menyimpan artikel ke basis data MySQL
+      Server Action create/update menyimpan artikel atau halaman ke basis data MySQL
         ↓
       Pembersihan Pasca-Simpan (cleanupUnusedInlineImagesPostSave):
         1. Bandingkan gambar naskah lama dengan naskah baru
         2. Periksa gambar sesi baru yang diunggah tapi tidak disisipkan ke naskah final
-        3. Verifikasi isNewsInlineImageReferenced (memindai seluruh artikel berita)
+        3. Verifikasi helper referensi gambar lintas NewsArticle dan DynamicPage
         4. Hapus hanya gambar yang benar-benar tidak lagi terpakai di mana pun
 ```
 
@@ -231,8 +237,8 @@ Client Component memanggil Server Action Penghapusan (delete*Action)
    - Jalankan pemeriksaan referensi lintas tabel:
      * Hero Image: Cek HeroSlide lain dan SiteSetting (hero_bg_image, hero_card_image)
        (Proteksi mutlak: Berkas /images/* tidak boleh dihapus)
-     * News Cover: Cek coverImagePath artikel lain dan pemindaian <img> pada seluruh NewsArticle.content
-     * News Inline: Cek pemindaian <img> pada seluruh NewsArticle.content dan coverImagePath
+     * News Cover: Cek coverImagePath dan pemindaian <img> pada content lintas NewsArticle dan DynamicPage
+     * News Inline: Cek referensi gambar pada NewsArticle dan DynamicPage melalui helper aktual
      * Partner / Work: Cek duplikasi logo atau foto karya pada record lain
    ├── Jika berkas MASIH direferensikan record lain (Shared Image):
    │     ↓
@@ -268,11 +274,15 @@ Client Component memanggil Server Action Penghapusan (delete*Action)
   - Fase 5C-2: Safe failed-save handling, upload receipt token, dan rollback failure receipt
   - Finalisasi Media: Standardisasi Hero, News Cover, mutex kunci per-path, dan anti-replay JTI
   - Tiptap Inline Lifecycle: Post-save inline cleanup, draft cancel rollback, proteksi shared inline, lolos 11 suite test (214/214)
+  - DynamicPage dan NavigationItem 3 level: CMS, PageHero/breadcrumb, publikasi dan reserved routes.
+  - Tiptap Advanced: formatting, tabel, checklist, gambar, fullscreen; perbaikan warna publik dan persistence field opsional.
+  - Design Refresh: animasi publik/admin, progressive enhancement; 28 suite/380 kasus + cek uploads lulus pada baseline aa42f27.
 - **Tahap Sengaja Ditunda (ON HOLD):**
   - **Tahap 8.3 — Manajemen Konten Beranda:** DITUNDA atas keputusan eksplisit pengguna karena kebutuhan klien terkait dinamisasi urutan seksi beranda belum jelas.
 - **Tahap Belum Dikerjakan (Upcoming):**
-  - **Tahap 8.5 — Manajemen Halaman Internal:** (Usulan prioritas berikutnya) Mengisi dan mengelola konten 23 sub-halaman publik yang saat ini masih menggunakan `PlaceholderLayout.tsx`.
-  - **Tahap 8.6 — Manajemen Menu Navigasi Dinamis:** (Rencana masa depan) Memanfaatkan model `NavigationItem` untuk mengelola tautan menu secara dinamis dari dashboard.
+  - Member Portal Tahap 1: registrasi, login/logout, dashboard anggota lokal; audit fondasi sudah selesai, implementasi belum.
+  - Tahap lanjutan: profil badan usaha, manajemen anggota admin, dokumen privat, permohonan dan verifikasi.
+  - Pengisian placeholder statis sesuai kebutuhan; jangan mengubah route statis secara otomatis.
 
 ---
 
@@ -284,3 +294,46 @@ Pada tahap awal pembuatan prototipe, proyek berfokus murni pada keselarasan visu
 - Alur awal menitikberatkan pada parsing visual 10 seksi linier dengan data statis dari `data/landing.ts`.
 - Palet warna awal menggunakan Navy `#14245C` dan Orange `#FF6600`.
 - Seiring evolusi proyek menjadi aplikasi resmi INKINDO BABEL, identitas visual diperbarui menjadi Engineering Slate + Burnt Amber, seksi mitra disatukan, database dimigrasikan ke MySQL 8.4 Docker, dan seluruh fondasi full-stack CMS dibangun secara bertahap hingga pengelolaan media terpadu saat ini.
+
+
+---
+
+## 9. Alur CMS Navigasi & DynamicPage (Aktual)
+```text
+Admin aktif -> /babel-and-adt/navigation atau /babel-and-adt/pages
+  -> Kelola menu maksimal 3 level / buat atau edit DynamicPage
+  -> Validasi hierarki, reserved slug, konten dan hak akses server
+  -> Simpan ke MySQL -> revalidasi -> navbar dan halaman publik
+  -> Menu aktif + halaman published: dapat tampil
+  -> Menu nonaktif / halaman draft: tidak tampil pada navigasi publik
+```
+- Menu dropdown-only # tidak bernavigasi; menu halaman + dropdown memakai tautan dan chevron terpisah. Import menu bawaan manual; tidak ada fallback zombie. Halaman statis tetap terpisah.
+- PageHero/breadcrumb dan sidebar ABOUT mengikuti konteks hierarki menu; halaman tanpa tautan tetap memiliki fallback yang sesuai.
+- Hapus menu saja tidak menghapus halaman. Hapus halaman harus memeriksa referensi navigasi; penghapusan gabungan hanya untuk relasi aman.
+- Form halaman baru disederhanakan ke ABOUT; 5 renderer tetap tersedia. Kosongkan field opsional -> null; field tidak dikirim -> pertahankan nilai. Excerpt kosong tidak merender kotak ringkasan.
+- Animasi wrapper ContentRenderer berjalan pada perubahan slug, tidak menganimasikan tiap node Tiptap. Reveal menampilkan konten SSR/no-JS secara default; reduced motion menonaktifkan efek terkait. Runtime browser otomatis belum diverifikasi pada snapshot.
+- Dashboard admin menampilkan statistik menu utama/submenu, aktif/nonaktif dari NavigationItem. Dokumen & Peraturan dan Informasi Lelang/Tender tersembunyi sementara melalui hidden flag.
+
+## 10. Alur Member Portal — Rencana Tahap 1 (Belum Diimplementasikan)
+```text
+Publik -> /anggota/pendaftaran
+  -> Isi nama badan usaha, penanggung jawab, email, WhatsApp, password, konfirmasi
+  -> Validasi server + rate limit + normalisasi email + hash password
+  -> Transaksi atomik MemberCompany dan MemberAccount
+  -> Status keanggotaan NOT_REGISTERED (bukan anggota resmi)
+  -> Registrasi sukses -> /login
+  -> Validasi kredensial + akun aktif + rate limit
+  -> Token acak, simpan hash di MemberSession, cookie anggota
+  -> /anggota/dashboard (guard sesi server)
+  -> Tampilkan data badan usaha sendiri dan status akun/keanggotaan
+  -> Logout POST: cabut sesi DB dan cookie anggota -> /login
+```
+- Jika sesi hilang, expired, dicabut atau akun nonaktif: akses ditolak. Cookie admin tidak berlaku untuk anggota dan sebaliknya. Semua akses data server memakai companyId dari sesi, bukan input client.
+- Email dan badan usaha belum terverifikasi; akun baru tidak masuk direktori publik. Gunakan data fiktif. Tidak ada lupa password email, OTP atau integrasi pusat palsu.
+- Registrasi dan dashboard anggota tidak mengubah CMS admin. Namespace /anggota dilindungi setelah cek benturan slug.
+
+### Alur lanjutan (usulan, bukan prosedur resmi INKINDO)
+Profil badan usaha -> dokumen privat -> draft permohonan -> ajukan -> admin berwenang memeriksa -> revisi / persetujuan simulasi / ditolak -> riwayat status. Persetujuan lokal bukan penerbitan KTA resmi. Pembayaran dan integrasi pusat ditunda.
+
+### Alur implementasi aman
+Audit terarah (selesai) -> branch feature/member-portal -> schema/migrasi aditif + auth/UI Tahap 1 -> tes terisolasi inkindo_test_db -> review SQL dan backup MySQL terverifikasi -> izin eksplisit penerapan migrasi utama -> uji manual lokal -> commit/push/merge atas izin. Jangan mengarang kredensial test atau mengubah database utama untuk fixture otomatis.

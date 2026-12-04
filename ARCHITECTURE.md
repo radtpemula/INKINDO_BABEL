@@ -1,5 +1,7 @@
 # ARCHITECTURE.md — Arsitektur Teknis & Roadmap Proyek INKINDO BABEL
 
+> Snapshot dokumentasi: 4 Desember 2026, berdasarkan laporan Codex dan persetujuan pengguna hingga main `aa42f27`. Bukan audit repository langsung. Verifikasi detail yang relevan terhadap kode saat implementasi. Member Portal masih rencana.
+
 ## 1. Overview & Status Proyek
 
 Website resmi Ikatan Nasional Konsultan Indonesia (INKINDO) Provinsi Kepulauan Bangka Belitung.
@@ -31,8 +33,8 @@ Website resmi Ikatan Nasional Konsultan Indonesia (INKINDO) Provinsi Kepulauan B
 app/
   page.tsx                                   # Homepage publik (Server Component dinamis force-dynamic)
   layout.tsx                                 # Root layout publik (metadata, font, viewport)
-  globals.css                                # Tailwind theme tokens, keyframe marquee, CSS global
-  login/                                     # Halaman login portal anggota publik (/login)
+  globals.css                                # Tailwind theme tokens, theme, rich-text styling, marquee, animasi reusable
+  login/                                     # Placeholder login anggota (/login), direncanakan diganti
   berita-informasi/
     rilis-berita/                            # Arsip berita publik (/berita-informasi/rilis-berita)
       [slug]/                                # Detail berita publik dinamis (/berita-informasi/rilis-berita/[slug])
@@ -42,6 +44,8 @@ app/
   mitra-kerja/
     terdaftar/                               # Direktori mitra kerja publik (/mitra-kerja/terdaftar)
     ...                                      # Sub-halaman mitra lainnya
+  (dynamic-page)/[...slug]/                  # Catch-all DynamicPage publik
+  anggota/pendaftaran/                       # Placeholder registrasi anggota
   babel-and-adt/                             # Panel Administrasi Terproteksi (CMS)
     layout.tsx                               # Passthrough layout admin root
     login/                                   # Halaman login administrator (/babel-and-adt/login)
@@ -54,6 +58,8 @@ app/
       news/                                  # Manajemen Berita & Publikasi (/babel-and-adt/news)
       partners/                              # Manajemen Mitra Kerja (/babel-and-adt/partners)
       member-works/                          # Manajemen Karya Anggota (/babel-and-adt/member-works)
+      navigation/                            # CMS Menu & Submenu 3 level
+      pages/                                 # CMS DynamicPage
       settings/                              # Pengaturan Website / Site Settings (/babel-and-adt/settings)
   api/admin/                                 # API Route Handlers Upload Terproteksi
     hero-upload/                             # POST /api/admin/hero-upload (terbit token "hero")
@@ -67,13 +73,15 @@ components/                                  # Komponen UI Halaman Publik
   Hero.tsx                                   # Banner hero, blueprint CAD, background slideshow, CTAs
   StatisticsSection.tsx                      # 4 kartu metrik statistik organisasi dengan count-up
   MembershipSteps.tsx                        # 4 langkah registrasi anggota
-  AboutSection.tsx                           # Profil organisasi, visi & misi, kartu kredensial
+  AboutSection.tsx                           # Profil organisasi, visi & misi (kartu kredensial kiri telah dihapus)
   RenewalSteps.tsx                           # 4 langkah perpanjangan keanggotaan
   NewsSection.tsx                            # Seksi warta & berita publik di beranda
   SbuRegistration.tsx                        # 4 langkah pendaftaran sertifikasi SBU
   MemberWorks.tsx                            # Etalase portofolio karya unggulan anggota di beranda
   Partners.tsx                               # Seksi tunggal mitra strategis dengan infinite marquee carousel
   Footer.tsx                                 # Footer institucional, kontak, alamat, tautan media sosial
+  dynamic-pages/                             # PageHero, Breadcrumb, template, ContentRenderer
+  ui/                                        # Reveal, StaggerGroup
   PlaceholderLayout.tsx                      # Layout pembungkus sub-halaman publik non-aktif
   PartnerDirectoryClient.tsx                 # Client component direktori mitra publik (filter/search)
   MemberWorkArchiveClient.tsx                # Client component arsip karya publik (filter/search)
@@ -128,10 +136,11 @@ lib/                                         # Logika Bisnis, Autentikasi, Stora
     partner-actions.ts                       # Server Actions CRUD mitra kerja
     member-work-actions.ts                   # Server Actions CRUD karya anggota
     settings-actions.ts                      # Server Actions pengaturan website
-  public/                                    # Helper query data publik sisi server dengan kaidah fallback statis
+  public/                                    # Helper query publik; navigasi DB tanpa fallback statis otomatis
 
 prisma/
   schema.prisma                              # Definisi skema basis data aktif (MySQL provider)
+  mysql/schema.prisma                        # Skema MySQL yang perlu disinkronkan saat migrasi
   schema.sqlite.prisma                       # Salinan arsip skema SQLite
   dev.db                                     # Berkas basis data SQLite lokal (arsip historis)
 
@@ -165,7 +174,8 @@ Aplikasi menggunakan **MySQL 8.4 Docker** (`inkindo-babel-mysql`) pada port `127
 ### Karakteristik Tipe Native MySQL
 - `NewsArticle.content`: `@db.MediumText` (menampung hingga 16 MB markup HTML v1 Tiptap dan figure inline).
 - `SiteSetting.value`: `@db.MediumText` (menampung hingga 16 MB data konfigurasi teks dan JSON).
-- Multi-sentence text (`excerpt`, `description`, `customData`): `@db.Text` (hingga 64 KB).
+- Multi-sentence text (`excerpt`, `description`) dan `HomeSection.customData`: `@db.Text` (hingga 64 KB).
+- `DynamicPage.customData`: `@db.MediumText` (hingga 16 MB) untuk payload JSON template.
 - Primary key CUID (`id`) dan kunci unik (`slug`, `key`, `email`): `@db.VarChar(191)` (aman untuk batas indeks unik UTF-8).
 - `passwordHash`: `@db.VarChar(255)`.
 - Collation: `utf8mb4_0900_ai_ci` (case-insensitive username/email matching dan dukungan karakter luas).
@@ -179,7 +189,8 @@ Aplikasi menggunakan **MySQL 8.4 Docker** (`inkindo-babel-mysql`) pada port `127
 | `NewsArticle` | **Aktif Digunakan** | Artikel berita publik, slug, kategori, ringkasan, konten HTML v1, gambar sampul, status publikasi. |
 | `Partner` | **Aktif Digunakan** | Direktori mitra resmi, kategori, logo, tautan website, urutan, status aktif. |
 | `MemberWork` | **Aktif Digunakan** | Portofolio karya anggota, slug, perusahaan, foto dokumentasi, status unggulan (`isFeatured`), urutan. |
-| `NavigationItem` | **Belum Digunakan (Arsip/Dead)** | Model hierarki navigasi di skema, saat ini navigasi masih membaca `data/landing.ts`. |
+| `NavigationItem` | **Aktif Digunakan** | Hierarki navigasi maksimal 3 level, status aktif, tautan halaman. Sumber data navbar publik. |
+| `DynamicPage` | **Aktif Digunakan** | Slug unik, publikasi, konten Tiptap, template, metadata dan field opsional. |
 | `HomeSection` | **Belum Digunakan (Arsip/Dead)** | Model urutan seksi beranda di skema, saat ini beranda dipertahankan statis di `app/page.tsx`. |
 
 ---
@@ -209,13 +220,15 @@ Seluruh 5 endpoint upload (`hero-upload`, `news-upload`, `news-inline-upload`, `
 Untuk mencegah manipulasi penghapusan file oleh client yang tidak berhak:
 1. **Upload Receipt Token (`uploadToken`):** Setiap keberhasilan upload (HTTP 201) menerbitkan token bertanda tangan HMAC-SHA256 yang mengikat identitas admin (`adminId`), modul tujuan (`module`), dan path berkas (`publicPath`) dengan masa berlaku 15 menit (900 detik).
 2. **Server-Attested Failure Token (`rollbackToken`):** Client dilarang mengklaim kegagalan sepihak. Server Action yang mengalami kegagalan sebelum commit basis data menerbitkan `rollbackToken` resmi bertanda tangan server.
-3. **Rollback Bersyarat:** Pembatalan berkas fisik (`rollbackPendingUploadAction` / `rollbackDraftInlineUploadsAction`) mewajibkan kombinasi `uploadToken` + `rollbackToken` sah, lolos pengecekan admin aktif, lolos single-use anti-replay JTI (`consumeReceiptJti`), tidak sedang berstatus `recentlyCommitted`, dan lolos verifikasi referensi basis data (`is*ImageReferenced`).
+3. **Rollback Gagal Simpan:** `rollbackPendingUploadAction` mewajibkan kombinasi `uploadToken` + `rollbackToken` sah sebagai bukti kepemilikan dan kegagalan simpan yang dikonfirmasi server.
+4. **Pembatalan Draft Inline:** `rollbackDraftInlineUploadsAction` memakai `uploadToken` untuk gambar sesi draft, tanpa `rollbackToken`; status simpan `unknown` atau `in_flight` menyebabkan berkas dipertahankan.
+5. **Pengamanan Kedua Alur:** Keduanya memeriksa admin aktif, single-use anti-replay JTI (`consumeReceiptJti`), proteksi `recentlyCommitted`, dan referensi basis data (`is*ImageReferenced`) di bawah per-path mutex sebelum penghapusan.
 
 ### D. Reference-Aware Image Deletion Lintas Modul
 Sebelum berkas fisik dihapus pada operasi update atau delete, fungsi verifikasi memeriksa ketiadaan referensi aktif:
 - **Hero Image (`isHeroImageReferenced`):** Memeriksa seluruh baris `HeroSlide` dan tabel `SiteSetting` (termasuk `hero_bg_image` dan `hero_card_image`). Seluruh berkas bawaan `/images/*` dilindungi secara mutlak agar tidak pernah terhapus.
-- **News Cover (`isNewsCoverImageReferenced`):** Memeriksa kolom `coverImagePath` pada artikel lain DAN memindai seluruh tag `<img>` di dalam teks naskah HTML (`content`) semua artikel via `htmlparser2`.
-- **News Inline (`isNewsInlineImageReferenced`):** Memindai tag `<img>` pada seluruh kolom `content` dan `coverImagePath` artikel berita.
+- **News Cover (`isNewsCoverImageReferenced`):** Memeriksa kolom `coverImagePath` pada artikel lain DAN memindai seluruh tag `<img>` di dalam teks naskah HTML (`content`) artikel; pemeriksaan referensi juga mencakup DynamicPage sesuai helper aktual.
+- **News Inline (`isNewsInlineImageReferenced`):** Memindai referensi gambar pada NewsArticle dan DynamicPage sesuai helper aktual.
 - **Partner & Member Work (`isPartnerLogoReferenced`, `isMemberWorkImageReferenced`):** Memeriksa keunikan penggunaan logo dan foto portofolio.
 - **Fail-Safe Principle:** Jika kueri basis data mengalami galat atau path tidak valid, helper mengembalikan nilai `true` (dianggap masih dipakai), sehingga berkas fisik **TIDAK AKAN DIHAPUS**.
 
@@ -224,7 +237,7 @@ Sebelum berkas fisik dihapus pada operasi update atau delete, fungsi verifikasi 
 2. **Saat Node Dibuang di Editor:** File fisik **TIDAK LANGSUNG DIHAPUS**. Ini melindungi operasi Undo (`Ctrl+Z`), Redo, dan pengeditan teks.
 3. **Pembersihan Pasca-Simpan (Post-Save Cleanup):** Ketika artikel berhasil disimpan, helper `cleanupUnusedInlineImagesPostSave` membandingkan daftar gambar naskah lama dengan naskah baru, serta memeriksa gambar sesi yang tidak dimasukkan ke naskah final. Gambar yang tidak lagi digunakan dan bebas dari referensi artikel lain otomatis dihapus aman.
 4. **Pembatalan Draft (Cancel / Modal Close):** Jika administrator membatalkan penulisan draft, `rollbackDraftInlineUploadsAction` membersihkan gambar sesi yang belum terikat ke database, dengan syarat memiliki token kepemilikan yang sah dan lolos verifikasi referensi.
-5. **Penghapusan Artikel (Delete Article):** Saat artikel berita dihapus, `cleanupArticleInlineImagesOnDelete` mengekstrak seluruh gambar inline di dalamnya dan menghapus berkas fisik yang tidak dipakai oleh artikel berita lain.
+5. **Penghapusan Artikel (Delete Article):** Saat artikel berita dihapus, `cleanupArticleInlineImagesOnDelete` mengekstrak seluruh gambar inline di dalamnya dan menghapus berkas fisik yang tidak dipakai oleh artikel/halaman lain sesuai pemeriksaan referensi lintas model.
 6. **Proteksi Status Tidak Pasti (*Unknown Outcome*):** Jika operasi simpan mengalami kegagalan tak terduga (*timeout* jaringan atau database crash), status dikunci menjadi `unknown`. Berkas fisik TIDAK diizinkan dihapus oleh client dan dicatat sebagai `[orphan-candidate]` non-destruktif.
 
 ### F. Keterbatasan Koordinasi In-Memory Single-Instance & Residu Orphan
@@ -253,5 +266,39 @@ Sebelum berkas fisik dihapus pada operasi update atau delete, fungsi verifikasi 
 | **Fase 5C-2** | Safe Failed-Save Handling & Upload Ownership Receipt | **SELESAI** | Token kepemilikan upload, failure receipt, sticky unknown, dan safe rollback. |
 | **Finalisasi Media**| Standardisasi Hero, News Cover, & Upload Coordinator | **SELESAI** | Pembersihan hero background, per-path lock mutex, anti-replay JTI, rate limit. |
 | **Tiptap Inline Fix**| Pengelolaan Lengkap Siklus Hidup Gambar Inline Tiptap | **SELESAI** | Post-save cleanup, draft cancel rollback, proteksi shared image, 11 suite test lulus (214/214). |
-| **Tahap 8.5** | Manajemen Halaman Internal / Halaman Statis | **USULAN (BELUM DIKERJAKAN)** | Mengisi 23 sub-halaman publik yang saat ini masih berstatus `PlaceholderLayout.tsx`. |
-| **Tahap 8.6** | Manajemen Menu Navigasi Dinamis (`NavigationItem`) | **RENCANA (BELUM DIKERJAKAN)** | Mendinamisasi menu navigasi dari basis data. |
+| **Tahap 8.5** | DynamicPage / Halaman Internal | **SELESAI (fondasi CMS)** | Catch-all, 5 template, editor Tiptap; halaman statis tetap terpisah, sebagian placeholder belum diisi. |
+| **Tahap 8.6** | Manajemen Menu Navigasi Dinamis (`NavigationItem`) | **SELESAI** | 3 level, import bawaan manual, status aktif/publikasi, reserved routes. |
+| **Tiptap Advanced** | Formatting, tabel, checklist, gambar, fullscreen | **SELESAI** | Editor berita dan DynamicPage; ukuran gambar snap, tanpa resize manual tabel. |
+| **Design Refresh** | Animasi publik/admin dan perbaikan bug | **SELESAI** | main/origin/main `aa42f27`; 28 suite, 380 kasus lulus + 1 cek uploads; build 38 rute. |
+| **Member Portal** | Audit fondasi | **SELESAI (audit saja)** | Belum ada model, sesi, atau dashboard anggota. |
+| **Member Portal Tahap 1** | Database, login, registrasi, dashboard | **RENCANA** | Branch feature/member-portal; migrasi aditif menunggu persetujuan penerapan. |
+
+---
+
+## 7. CMS Dinamis & Sistem Animasi (Aktual)
+- `/babel-and-adt/navigation` mengelola NavigationItem; MySQL sumber utama, menu kosong menghasilkan daftar kosong. `data/landing.ts` hanya sumber impor manual/idempoten. Root dapat memakai ikon kurasi, level 2/3 tanpa ikon. Dropdown-only `#`, split link/chevron, flyout desktop dan accordion mobile.
+- `/babel-and-adt/pages` mengelola DynamicPage; catch-all menolak slug reserved dan draft. Status menu isActive berbeda dari status publikasi halaman. Penghapusan menu tidak otomatis menghapus halaman; penghapusan gabungan hanya jika relasi aman. Halaman statis tidak diubah menjadi DynamicPage secara otomatis.
+- Lima template ABOUT, ORGANIZATION, ARTICLE, SERVICES, GENERAL dipertahankan; form halaman baru disederhanakan ke ABOUT, renderer lama tetap tersedia. PageHero dan breadcrumb mengikuti hierarki navigasi aktual, bukan pecahan URL; AboutSidebarNav kontekstual.
+- Tiptap Advanced: link modal, font/size/color/highlight, heading, justify, sub/superscript, tabel merge/split, checklist, indent, image node view (25/50/75/100%, alignment, caption/alt), fullscreen. Sanitizer dan lifecycle gambar melindungi berita serta DynamicPage.
+- Field nullable: kosong/spasi/null menghapus nilai, undefined mempertahankan nilai pada partial update. Metadata dan cover alt memiliki fallback renderer. Path cover dan foto pengurus divalidasi; foto invalid tidak menyebabkan crash. CSS rich text strong/mark memakai color: inherit agar format admin terjaga.
+- `components/ui/Reveal.tsx`, `StaggerGroup.tsx`, `hooks/useInViewOnce.ts` dan `app/globals.css`: CSS/IntersectionObserver, SSR visible secara default, reveal offscreen setelah observer aktif, fallback reduced motion/no-JS. ContentRenderer memakai key slug dan CSS fade-up 380 ms, 8 px, delay 50 ms pada wrapper; tanpa observer tambahan atau animasi per node. Modal/dropdown/admin micro-interactions terstandar.
+- Dashboard menampilkan statistik NavigationItem. Dokumen & Peraturan dan Informasi Lelang/Tender sementara disembunyikan dengan flag hidden, bukan dihapus.
+- Baseline finalisasi dilaporkan: 28 suite/380 kasus + cek integritas uploads; TypeScript/lint/build sukses. Pengujian runtime browser otomatis belum dilakukan; pengguna menyetujui tampilan. Angka ini snapshot historis, bukan target hitungan tes mendatang.
+
+## 8. Rancangan Member Portal (Belum Diimplementasikan)
+Satu aplikasi Next.js/MySQL lokal dengan tiga area: publik, CMS admin existing, dan portal anggota terpisah. Tidak ada integrasi pusat saat prototype. Audit kode melaporkan /login dan /anggota/pendaftaran masih placeholder; MemberWork.company hanya teks, bukan relasi akun.
+
+| Model usulan | Field dan relasi awal |
+|---|---|
+| MemberCompany | id, legalName, phone?, address?, membershipStatus default NOT_REGISTERED, membershipNumber? unik, timestamps |
+| MemberAccount | id, email unik ternormalisasi, passwordHash, contactName, isActive, lastLoginAt, companyId unik, timestamps |
+| MemberSession | id, tokenHash unik, accountId, expiresAt, timestamps; indeks account/expiry |
+
+Relasi awal satu akun per badan usaha, banyak sesi per akun; perluasan multi-user ditunda. Akun aktif tidak berarti anggota resmi. Email/badan usaha belum terverifikasi.
+
+- Route usulan: `/login`, `/anggota/pendaftaran`, `/anggota/(protected)/dashboard`, kemudian `/anggota/(protected)/profil` (route group tidak muncul pada URL), dan `/babel-and-adt/(protected)/members` pada tahap manajemen admin. `/anggota/terdaftar` tetap direktori publik terpisah. Reservasi namespace /anggota setelah pemeriksaan benturan slug.
+- Auth admin existing JWT HS256 8 jam, cookie inkindo_admin_session; jangan diubah. Auth anggota dirancang opaque token acak, hash di DB, expiry, cookie inkindo_member_session HttpOnly/SameSite=Lax/Secure production HTTPS. Reuse bcrypt cost 12, batas 72 byte UTF-8; rate limit login/registrasi namespace terpisah. Logout POST hanya mencabut sesi anggota.
+- Layout guard untuk UX, setiap query/action/handler tetap verifikasi sesi dan ownership companyId dari server. Tidak ada bypass test anggota, cache bersama atau pengungkapan hash/token. Otorisasi admin eksplisit untuk fitur manajemen kelak.
+- Tahap 1 gabungan: tiga model/migrasi aditif, login/registrasi, dashboard sederhana dan logout. Persetujuan penerapan migrasi DB utama terpisah setelah backup terverifikasi. Tahap berikutnya: profil, manajemen admin, dokumen privat, permohonan, verifikasi dan riwayat.
+- Dokumen legalitas kelak di luar public/ dengan handler berotorisasi. Gunakan data fiktif. Tunda KTA resmi, integrasi pusat, pembayaran, OTP, email verification dan reset password via email. Tidak ada klaim layanan resmi sebelum kewenangan/integrasi dikonfirmasi.
+- Risiko prototype: limiter/koordinasi in-memory single-instance; belum siap deployment publik tanpa evaluasi keamanan, identitas, privasi, TLS dan kebijakan keanggotaan.
