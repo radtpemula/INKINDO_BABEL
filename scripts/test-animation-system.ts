@@ -5,6 +5,7 @@ import React from "react";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { Reveal, StaggerGroup } from "../components/ui";
 import AboutSection from "../components/AboutSection";
+import StatisticsSection from "../components/StatisticsSection";
 import ProcessStepsSection from "../components/ProcessStepsSection";
 import MemberWorks from "../components/MemberWorks";
 import Partners from "../components/Partners";
@@ -36,19 +37,20 @@ function test(name: string, fn: () => void) {
 
 console.log("=== INKINDO BABEL: ANIMATION SYSTEM TEST SUITE ===\n");
 
-test("1. Reveal renders SSR HTML with reveal-base and direction classes", () => {
+test("1. Reveal renders SSR HTML visibly by default (progressive enhancement, No-JS safe)", () => {
   const upHtml = renderToString(
     React.createElement(Reveal, { delayMs: 80 }, React.createElement("span", null, "Konten Uji"))
   );
   assert(upHtml.includes("Konten Uji"), "Children content must render in SSR");
   assert(upHtml.includes("reveal-base"), "Must include reveal-base class");
-  assert(upHtml.includes("reveal-hidden-up"), "Default SSR state must be reveal-hidden-up");
+  assert(upHtml.includes("reveal-visible"), "Default SSR state must be reveal-visible");
+  assert(!upHtml.includes("reveal-hidden-"), "SSR HTML must not hide content with reveal-hidden-*");
   assert(upHtml.includes("transition-delay:80ms"), "Must apply transition-delay style");
 
   const noneHtml = renderToString(
     React.createElement(Reveal, { direction: "none" }, React.createElement("p", null, "Fade"))
   );
-  assert(noneHtml.includes("reveal-hidden-none"), "Direction 'none' must apply reveal-hidden-none");
+  assert(noneHtml.includes("reveal-visible"), "Direction 'none' SSR state must also be reveal-visible");
 });
 
 test("2. StaggerGroup renders children with incremental transition delays", () => {
@@ -111,6 +113,7 @@ test("4. Header components use real animations and smooth mobile drawer grid tra
 
 test("5. Homepage sections and Footer render cleanly via SSR", () => {
   const aboutHtml = renderToStaticMarkup(React.createElement(AboutSection));
+  const statsHtml = renderToStaticMarkup(React.createElement(StatisticsSection));
   const stepsHtml = renderToStaticMarkup(
     React.createElement(ProcessStepsSection, {
       id: "uji-proses",
@@ -125,10 +128,12 @@ test("5. Homepage sections and Footer render cleanly via SSR", () => {
   const footerHtml = renderToStaticMarkup(React.createElement(Footer));
 
   assert(aboutHtml.includes("reveal-base"), "AboutSection must render Reveal wrapper");
+  assert(statsHtml.includes("reveal-visible") && !statsHtml.includes("reveal-hidden-"), "StatisticsSection SSR must be visible without JS");
   assert(stepsHtml.includes("reveal-base"), "ProcessStepsSection must render Reveal wrapper");
   assert(worksHtml.includes("reveal-base"), "MemberWorks must render Reveal wrapper");
   assert(partnersHtml.includes("reveal-base"), "Partners must render Reveal wrapper");
   assert(footerHtml.includes("reveal-base"), "Footer must render Reveal wrapper");
+  assert(!aboutHtml.includes("reveal-hidden-") && !footerHtml.includes("reveal-hidden-"), "Homepage SSR must not hide sections");
 });
 
 function createMockDynamicPage(template: PublicDynamicPage["template"]): PublicDynamicPage {
@@ -241,6 +246,14 @@ test("9. ContentRenderer uses CSS-only contentFadeUp keyed by slug with reduced-
   assert(!renderer.includes("useInViewOnce") && !renderer.includes("useEffect"), "ContentRenderer must stay CSS-only");
 });
 
+test("10. useInViewOnce implements progressive enhancement, reduced-motion, IO fallback, and cleanup", () => {
+  const hookSrc = fs.readFileSync(path.join(process.cwd(), "hooks", "useInViewOnce.ts"), "utf8");
+  assert(hookSrc.includes("useState(true)"), "useInViewOnce must default to visible (true) for SSR/No-JS");
+  assert(hookSrc.includes("prefers-reduced-motion: reduce"), "Must check prefers-reduced-motion");
+  assert(hookSrc.includes('typeof IntersectionObserver === "undefined"'), "Must guard missing IntersectionObserver");
+  assert(hookSrc.includes("entry.boundingClientRect.top > 0"), "Must only arm hidden state when off-screen below viewport");
+  assert(hookSrc.includes("observer.disconnect()"), "Must disconnect observer cleanly");
+});
 
 console.log(`\nTotal: ${passed} passed, ${failed} failed`);
 if (failed > 0) {

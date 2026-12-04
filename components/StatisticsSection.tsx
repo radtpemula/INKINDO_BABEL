@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Building2, Calendar, Award, CheckCircle2 } from "lucide-react";
 import { statisticsData, StatisticItem } from "@/data/landing";
+import { useInViewOnce } from "@/hooks/useInViewOnce";
 
 const iconMap = {
   Building2,
@@ -20,13 +21,19 @@ function StatCard({
   isVisible: boolean;
   delayMs: number;
 }) {
-  const [currentValue, setCurrentValue] = useState(0);
+  const [currentValue, setCurrentValue] = useState(item.value);
+  const hasBeenHiddenRef = useRef(false);
   const Icon = iconMap[item.iconName] || Building2;
 
   useEffect(() => {
-    if (!isVisible) return;
+    if (!isVisible) {
+      hasBeenHiddenRef.current = true;
+      const resetId = setTimeout(() => setCurrentValue(0), 0);
+      return () => clearTimeout(resetId);
+    }
 
-    // Check if user prefers reduced motion
+    if (!hasBeenHiddenRef.current) return;
+
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) {
       const timeoutId = setTimeout(() => {
@@ -95,33 +102,10 @@ function StatCard({
 }
 
 export default function StatisticsSection() {
-  const sectionRef = useRef<HTMLDivElement | null>(null);
-  const [hasAnimated, setHasAnimated] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
-        }
-      },
-      {
-        threshold: 0.2,
-      }
-    );
-
-    const currentElem = sectionRef.current;
-    if (currentElem) {
-      observer.observe(currentElem);
-    }
-
-    return () => {
-      if (currentElem) {
-        observer.unobserve(currentElem);
-      }
-    };
-  }, [hasAnimated]);
+  const { ref: sectionRef, isVisible } = useInViewOnce<HTMLElement>({
+    threshold: 0.2,
+    rootMargin: "0px",
+  });
 
   return (
     <section
@@ -133,7 +117,7 @@ export default function StatisticsSection() {
       <div className="max-w-[1280px] 2xl:max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-7">
           {statisticsData.map((item, idx) => (
-            <StatCard key={item.id} item={item} isVisible={hasAnimated} delayMs={idx * 75} />
+            <StatCard key={item.id} item={item} isVisible={isVisible} delayMs={idx * 75} />
           ))}
         </div>
       </div>
